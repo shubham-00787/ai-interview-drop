@@ -1029,6 +1029,6 @@
    "text": "An autonomous AI agent repeatedly calls the same tool without completing the task. How would you detect, debug, and prevent this behavior?",
    "answer": "Detecting infinite loops in autonomous agents requires tracking state transitions across conversation turns. I implement this by computing cryptographic hashes of recent tool names and arguments, flagging execution when identical calls repeat past a threshold.\n\nDebugging relies on inspecting the execution trace to identify root causes. Common culprits include ambiguous error messages from the tool that fail to guide the model, missing state context in prompts, or capability gaps where the model lacks the required data to succeed.\n\nPreventing recurrence involves both prompt-level and architectural safeguards. I inject anti-loop instructions into the system prompt, enforce hard execution step limits, and implement intermediate validation layers that inject corrective feedback when duplicate calls are identified."
   },
-  "campaign_id": null
+  "campaign_id": 10
  }
 ]
