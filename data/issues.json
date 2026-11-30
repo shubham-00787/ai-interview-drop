@@ -856,5 +856,179 @@
    "answer": "Making long-running agentic workflows resilient requires shifting from stateless request-response patterns to durable state management. The core principle is treating the agent's entire execution graph as a transactional state machine where every step is checkpointed.\n\nFirst, I implement a durable execution framework like Temporal or AWS Step Functions. Each agentic turn, tool invocation, and thought cycle is recorded as an immutable event in an external log. If a node crashes or the API times out, the orchestrator replays the event history up to the last successful checkpoint instead of restarting from scratch.\n\nSecond, external side effects must be handled carefully. Tool calls such as sending emails or executing database writes must be idempotent. I assign unique transaction IDs to every action so that if a workflow retries after a failure, the external system ignores duplicate requests.\n\nFinally, agent memory and context windows must be externalized. Rather than keeping working memory in ephemeral RAM, I persist conversation histories, intermediate reasoning steps, and scratchpads into a durable database or vector store alongside the workflow state. This ensures seamless resumption across infrastructure failures."
   },
   "campaign_id": 9
+ },
+ {
+  "number": 6,
+  "date": "2026-11-30T18:00:41+00:00",
+  "title": "Agent loops, tool execution failures and infinite retries",
+  "subject": "#6: Agent loops, tool execution failures and infinite retries",
+  "topics": [
+   "coding",
+   "deep_learning",
+   "llms",
+   "ml_fundamentals",
+   "mlops",
+   "rag_agents",
+   "stats_math",
+   "system_design"
+  ],
+  "questions": [
+   {
+    "id": "3f0bff2b002f",
+    "text": "What's the difference between batch, mini-batch, and stochastic gradient descent? What does batch size actually change?",
+    "topic": "ml_fundamentals",
+    "difficulty": "medium",
+    "hint": "Contrast gradient estimation across all data, single samples, and small subsets. Explain how batch size impacts gradient noise, hardware parallelism, and effective learning rate scaling.",
+    "source_url": "https://github.com/ombharatiya/AI-Engineer-Interview-Questions/blob/HEAD/01-ml-and-dl-foundations/questions.md",
+    "source_name": "ombharatiya/AI-Engineer-Interview-Questions",
+    "fresh": false
+   },
+   {
+    "id": "19cef1177cf9",
+    "text": "What is mode collapse in GANs, and how can it be mitigated?",
+    "topic": "deep_learning",
+    "difficulty": "hard",
+    "hint": "Define mode collapse as the generator producing a limited variety of outputs. Mention mitigation strategies like Wasserstein loss, unrolled GANs, and minibatch discrimination.",
+    "source_url": "https://github.com/amitshekhariitbhu/machine-learning-interview-questions/blob/HEAD/README.md",
+    "source_name": "amitshekhariitbhu/machine-learning-interview-questions",
+    "fresh": true
+   },
+   {
+    "id": "c91591eb7396",
+    "text": "Implement the mathematical foundations of Group Relative Policy Optimization (GRPO).",
+    "topic": "deep_learning",
+    "difficulty": "hard",
+    "hint": "Write out the GRPO objective formula, emphasizing group-normalized advantages without a separate value network. Detail how KL divergence against a reference policy stabilizes training.",
+    "source_url": "https://medium.com/@trivajay259/inside-the-amazon-agi-applied-scientist-interview-attention-kv-cache-gqa-and-grpo-4c67dd672a89",
+    "source_name": "medium.com",
+    "fresh": true
+   },
+   {
+    "id": "2d8ec582f531",
+    "text": "Sarvam-M ships hybrid think/non-think modes and was post-trained with SFT then RLVR. How would you build that, and why RLVR over vanilla RLHF?",
+    "topic": "llms",
+    "difficulty": "hard",
+    "hint": "Outline SFT followed by rule-based verifiable rewards to eliminate human annotator bias. Explain routing logic for hybrid thinking via explicit reasoning tokens before final answers.",
+    "source_url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/HEAD/README.md",
+    "source_name": "pallavi-shekhar/ai-engineering-interview-questions-company-wise",
+    "fresh": false
+   },
+   {
+    "id": "11d4c6384eb8",
+    "text": "What is Retrieval-Augmented Generation (RAG), and why is it important?",
+    "topic": "rag_agents",
+    "difficulty": "easy",
+    "hint": "Explain how RAG combines dense or sparse retrieval with an LLM to ground generation. Emphasize reducing hallucinations and injecting private knowledge without retraining.",
+    "source_url": "https://github.com/amitshekhariitbhu/ai-engineering-interview-questions/blob/HEAD/README.md",
+    "source_name": "amitshekhariitbhu/ai-engineering-interview-questions",
+    "fresh": true
+   },
+   {
+    "id": "0cab08506a1a",
+    "text": "Long context windows keep getting cheaper. Why not drop retrieval and stuff the whole repo into context for every request?",
+    "topic": "rag_agents",
+    "difficulty": "medium",
+    "hint": "Address attention sink limitations, quadratic compute costs, retrieval needle-in-a-haystack degradation, and high latency overhead of full-repo stuffing.",
+    "source_url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/HEAD/README.md",
+    "source_name": "pallavi-shekhar/ai-engineering-interview-questions-company-wise",
+    "fresh": false
+   },
+   {
+    "id": "963fb2369576",
+    "text": "An autonomous AI agent repeatedly calls the same tool without completing the task. How would you detect, debug, and prevent this behavior?",
+    "topic": "rag_agents",
+    "difficulty": "hard",
+    "hint": "Cover state tracking for loop detection, trace inspection for debugging tool arguments, and prompt engineering or execution guardrails for prevention.",
+    "source_url": "https://www.linkedin.com/posts/swastika-p-66b437172_ai-aiinterview-aiengineer-activity-7527003213653311489-5KOg",
+    "source_name": "LinkedIn",
+    "fresh": true
+   },
+   {
+    "id": "e35ceca639c3",
+    "text": "Why do you version an eval dataset, and what exactly belongs in the version?",
+    "topic": "mlops",
+    "difficulty": "easy",
+    "hint": "Discuss how data distribution shifts invalidate benchmark scores over time. Include raw prompts, expected answers, scoring scripts, and model versions in the snapshot.",
+    "source_url": "https://github.com/ombharatiya/AI-Engineer-Interview-Questions/blob/HEAD/07-evaluation-and-observability/questions.md",
+    "source_name": "ombharatiya/AI-Engineer-Interview-Questions",
+    "fresh": false
+   },
+   {
+    "id": "45ea2e61a704",
+    "text": "What is the difference between data drift and concept drift?",
+    "topic": "mlops",
+    "difficulty": "easy",
+    "hint": "Define data drift as a change in input feature distributions ($P(X)$) and concept drift as a change in the conditional target relationship ($P(Y|X)$).",
+    "source_url": "https://www.linkedin.com/posts/resnur-ai_resnur-ai-platform-for-learning-building-activity-7527322622368444416-sF_6",
+    "source_name": "LinkedIn",
+    "fresh": true
+   },
+   {
+    "id": "588f219c87ee",
+    "text": "What types of harmful content are we aiming to detect? (e.g., hate speech, explicit images, cyberbullying)?",
+    "topic": "system_design",
+    "difficulty": "easy",
+    "hint": "Categorize harm types into safety violations, regulatory risks, and brand safety issues. Mention nuances like context, nuance, and severity scaling.",
+    "source_url": "https://github.com/alirezadir/machine-learning-interviews/blob/HEAD/src/MLSD/mlsd-harmful-content.md",
+    "source_name": "alirezadir/machine-learning-interviews",
+    "fresh": false
+   },
+   {
+    "id": "f2429fcbe05e",
+    "text": "Design a personalized recommendation system, explaining positive and negative sample construction, position bias, retrieval versus ranking metrics, and advertising integration.",
+    "topic": "system_design",
+    "difficulty": "hard",
+    "hint": "Cover implicit versus explicit feedback, inverse propensity scoring for position bias, multi-stage retrieval-ranking architectures, and CTR-driven ads blending.",
+    "source_url": "https://www.linkedin.com/posts/karunt_heres-three-recent-interview-questions-that-activity-7528811774352211968-J6bB",
+    "source_name": "LinkedIn",
+    "fresh": true
+   },
+   {
+    "id": "b516edf06d05",
+    "text": "Design an inference-serving system for large AI models, covering request handling, batching, GPU execution, memory management, and estimation of FLOPs and memory bandwidth.",
+    "topic": "system_design",
+    "difficulty": "hard",
+    "hint": "Detail continuous batching, PagedAttention for KV cache memory fragmentation, and roofline analysis balancing compute FLOPs against memory bandwidth limits.",
+    "source_url": "https://www.linkedin.com/posts/karunt_heres-three-recent-interview-questions-that-activity-7528811774352211968-J6bB",
+    "source_name": "LinkedIn",
+    "fresh": true
+   },
+   {
+    "id": "3be6c5fb511b",
+    "text": "ROC-AUC vs PR-AUC - what does each measure, and why does ROC-AUC look deceptively good on imbalanced data?",
+    "topic": "stats_math",
+    "difficulty": "medium",
+    "hint": "Explain that ROC-AUC evaluates true and false positive rates while PR-AUC focuses on precision and recall. Show how a large negative class inflates the false positive denominator.",
+    "source_url": "https://github.com/ombharatiya/AI-Engineer-Interview-Questions/blob/HEAD/01-ml-and-dl-foundations/questions.md",
+    "source_name": "ombharatiya/AI-Engineer-Interview-Questions",
+    "fresh": false
+   },
+   {
+    "id": "415ef78ddfad",
+    "text": "What happens to our linear regression model if the column z in the data is a sum of columns x and y and some random noise?",
+    "topic": "stats_math",
+    "difficulty": "medium",
+    "hint": "Discuss multicollinearity, singular matrix issues in the normal equation, inflated coefficient variance, and unstable gradient updates during optimization.",
+    "source_url": "https://github.com/alexeygrigorev/data-science-interviews/blob/HEAD/theory.md",
+    "source_name": "alexeygrigorev/data-science-interviews",
+    "fresh": false
+   },
+   {
+    "id": "5c6204c1dde1",
+    "text": "Implement an LRU cache for LLM responses with O(1) get and put operations.",
+    "topic": "coding",
+    "difficulty": "medium",
+    "hint": "Combine a hash map for O(1) key lookups with a doubly linked list to maintain recency order. Ensure pointer updates for eviction and promotion run in constant time.",
+    "source_url": "https://www.linkedin.com/posts/aman-chauhan71_5-dsa-interview-questions-every-ai-engineer-activity-7530980150772080640-zfnT",
+    "source_name": "LinkedIn",
+    "fresh": true
+   }
+  ],
+  "deep_dive": {
+   "id": "963fb2369576",
+   "text": "An autonomous AI agent repeatedly calls the same tool without completing the task. How would you detect, debug, and prevent this behavior?",
+   "answer": "Detecting infinite loops in autonomous agents requires tracking state transitions across conversation turns. I implement this by computing cryptographic hashes of recent tool names and arguments, flagging execution when identical calls repeat past a threshold.\n\nDebugging relies on inspecting the execution trace to identify root causes. Common culprits include ambiguous error messages from the tool that fail to guide the model, missing state context in prompts, or capability gaps where the model lacks the required data to succeed.\n\nPreventing recurrence involves both prompt-level and architectural safeguards. I inject anti-loop instructions into the system prompt, enforce hard execution step limits, and implement intermediate validation layers that inject corrective feedback when duplicate calls are identified."
+  },
+  "campaign_id": null
  }
 ]
