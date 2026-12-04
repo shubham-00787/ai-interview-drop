@@ -1203,6 +1203,6 @@
    "text": "A RAG system works perfectly with 10,000 documents, but breaks when scaled to 1 million documents. What breaks first and how would you redesign the architecture?",
    "answer": "When scaling a RAG system from 10k to 1M documents, the first component to fail is typically the retriever's precision and recall, followed by context window pollution. As the corpus grows, flat vector searches suffer from increased false positives, and dense retrievers struggle to surface nuanced semantic matches among millions of vectors.\n\nTo redesign the architecture, I would implement a hybrid search approach combining dense vector embeddings with sparse keyword search like BM25. This ensures exact lexical matches are not drowned out by semantic approximations in massive datasets.\n\nNext, I would introduce a hierarchical retrieval architecture. Instead of searching all 1M raw chunks directly, the system first retrieves relevant document summaries or chapters, and then drills down into specific child chunks within those filtered documents.\n\nFinally, I would add a cross-encoder neural re-ranker between the retrieval and generation phases. The retriever pulls top-100 candidates efficiently using approximate nearest neighbors, and the re-ranker scores them accurately against the query, passing only the top-5 high-precision chunks to the LLM to prevent context pollution."
   },
-  "campaign_id": null
+  "campaign_id": 11
  }
 ]
