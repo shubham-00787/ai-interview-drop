@@ -1030,5 +1030,179 @@
    "answer": "Detecting infinite loops in autonomous agents requires tracking state transitions across conversation turns. I implement this by computing cryptographic hashes of recent tool names and arguments, flagging execution when identical calls repeat past a threshold.\n\nDebugging relies on inspecting the execution trace to identify root causes. Common culprits include ambiguous error messages from the tool that fail to guide the model, missing state context in prompts, or capability gaps where the model lacks the required data to succeed.\n\nPreventing recurrence involves both prompt-level and architectural safeguards. I inject anti-loop instructions into the system prompt, enforce hard execution step limits, and implement intermediate validation layers that inject corrective feedback when duplicate calls are identified."
   },
   "campaign_id": 10
+ },
+ {
+  "number": 7,
+  "date": "2026-12-04T06:37:14+00:00",
+  "title": "Scaling RAG, KV caches and teleoperation imitation",
+  "subject": "#7: Scaling RAG, KV caches and teleoperation imitation",
+  "topics": [
+   "coding",
+   "deep_learning",
+   "llms",
+   "ml_fundamentals",
+   "mlops",
+   "rag_agents",
+   "stats_math",
+   "system_design"
+  ],
+  "questions": [
+   {
+    "id": "029c2eec027b",
+    "text": "Behaviour cloning on teleoperation data has a well-known failure mode. What is it, and what do you do about it on a real humanoid?",
+    "topic": "ml_fundamentals",
+    "difficulty": "hard",
+    "hint": "Mention covariate shift and compounding errors from out-of-distribution states. Address this using data augmentation, domain randomization, and iterative data collection via dagger.",
+    "source_url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/HEAD/README.md",
+    "source_name": "pallavi-shekhar/ai-engineering-interview-questions-company-wise",
+    "fresh": false
+   },
+   {
+    "id": "01fa9a0fc1a5",
+    "text": "What is the attention mechanism in Transformers?",
+    "topic": "deep_learning",
+    "difficulty": "medium",
+    "hint": "Mention how attention computes weighted representations using query, key, and value vectors. Explain that it allows models to dynamically weigh relationships between tokens regardless of their distance.",
+    "source_url": "https://www.linkedin.com/posts/ronak-k-2b1974214_deeplearning-aiengineer-dlinterview-activity-7526593143937523712-mc95",
+    "source_name": "LinkedIn",
+    "fresh": true
+   },
+   {
+    "id": "7ce94aad3ced",
+    "text": "Why can't a single perceptron solve the XOR problem?",
+    "topic": "deep_learning",
+    "difficulty": "medium",
+    "hint": "Explain that a single perceptron forms a linear decision boundary. Point out that the XOR function is not linearly separable, requiring multi-layer networks with non-linear activations.",
+    "source_url": "https://github.com/amitshekhariitbhu/machine-learning-interview-questions/blob/HEAD/README.md",
+    "source_name": "amitshekhariitbhu/machine-learning-interview-questions",
+    "fresh": false
+   },
+   {
+    "id": "d224ebb3e94b",
+    "text": "Same model, same prompts, same agentic coding benchmark, and your two clusters disagree by six points. What is infrastructure noise, and how do you run and report agent evals so the number means something?",
+    "topic": "llms",
+    "difficulty": "hard",
+    "hint": "Define infra noise as hardware variance, backend model version drifting, and non-deterministic agent loops. Mitigate by pinning seeds, using identical containerized environments, and reporting confidence intervals.",
+    "source_url": "https://github.com/ombharatiya/AI-Engineer-Interview-Questions/blob/HEAD/07-evaluation-and-observability/questions.md",
+    "source_name": "ombharatiya/AI-Engineer-Interview-Questions",
+    "fresh": false
+   },
+   {
+    "id": "a60f61098968",
+    "text": "Your RAG system needs per-user access control on internal documents. How do you implement it?",
+    "topic": "rag_agents",
+    "difficulty": "medium",
+    "hint": "Discuss pre-filtering vs post-filtering access control lists during retrieval. Emphasize metadata tagging in vector databases and evaluating permissions before vector similarity search.",
+    "source_url": "https://github.com/amitshekhariitbhu/ai-engineering-interview-questions/blob/HEAD/README.md",
+    "source_name": "amitshekhariitbhu/ai-engineering-interview-questions",
+    "fresh": false
+   },
+   {
+    "id": "d34439bf8595",
+    "text": "How do you evaluate and test AI agents?",
+    "topic": "rag_agents",
+    "difficulty": "hard",
+    "hint": "Cover multi-layered evaluation including unit testing tools, trajectory logging, LLM-as-a-judge, and deterministic sandbox environments. Emphasize tracking task success rates and cost metrics.",
+    "source_url": "https://github.com/amitshekhariitbhu/ai-engineering-interview-questions/blob/HEAD/README.md",
+    "source_name": "amitshekhariitbhu/ai-engineering-interview-questions",
+    "fresh": true
+   },
+   {
+    "id": "f2532e39192f",
+    "text": "How would you design an AI agent system to prevent indirect prompt injection from malicious web pages or files without relying solely on system prompts?",
+    "topic": "rag_agents",
+    "difficulty": "hard",
+    "hint": "Propose architectural separation like dual-LLM setups, data sanitization pipelines, and privileged instruction sandboxing. Isolate untrusted content from the primary execution controller using structured parsing.",
+    "source_url": "https://x.com/avinxshKD/status/2124172902446825817",
+    "source_name": "X",
+    "fresh": true
+   },
+   {
+    "id": "bbebcab87320",
+    "text": "How do you monitor and profile LLM inference in production (TTFT, inter-token latency, GPU utilization)?",
+    "topic": "mlops",
+    "difficulty": "medium",
+    "hint": "Detail metrics like TTFT, ITL, and KV cache hit rates using monitoring stacks like Prometheus. Explain how batching strategies and continuous batching directly impact GPU utilization.",
+    "source_url": "https://github.com/amitshekhariitbhu/ai-engineering-interview-questions/blob/HEAD/README.md",
+    "source_name": "amitshekhariitbhu/ai-engineering-interview-questions",
+    "fresh": false
+   },
+   {
+    "id": "3413934fc08f",
+    "text": "How would you build and maintain a feature store for a financial ML platform?",
+    "topic": "mlops",
+    "difficulty": "hard",
+    "hint": "Focus on dual-storage architecture for point-in-time correctness, low-latency online serving, and offline batch training. Emphasize preventing data leakage and ensuring schema consistency.",
+    "source_url": "https://knok.work/blog/chime-machine-learning-engineer-interview.html",
+    "source_name": "knok.work",
+    "fresh": true
+   },
+   {
+    "id": "f1b0a00af33a",
+    "text": "What is the primary business objective of the click prediction system?",
+    "topic": "system_design",
+    "difficulty": "easy",
+    "hint": "Explain that the business objective maximizes revenue or user engagement by ranking relevant ads. Connect click-through rate optimization to advertiser value and platform ecosystem health.",
+    "source_url": "https://github.com/alirezadir/machine-learning-interviews/blob/HEAD/src/MLSD/mlsd-ads-ranking.md",
+    "source_name": "alirezadir/machine-learning-interviews",
+    "fresh": false
+   },
+   {
+    "id": "eb5196e82302",
+    "text": "A RAG system works perfectly with 10,000 documents, but breaks when scaled to 1 million documents. What breaks first and how would you redesign the architecture?",
+    "topic": "system_design",
+    "difficulty": "hard",
+    "hint": "Discuss retriever recall degradation, false positive pollution, and context window limits. Propose hierarchical retrieval, hybrid search, and re-ranking models.",
+    "source_url": "https://www.linkedin.com/posts/naresh-edagotti-6a71a1233_rag-ruined-my-ai-interview-not-because-rag-activity-7529004398686081024-4Add",
+    "source_name": "LinkedIn",
+    "fresh": true
+   },
+   {
+    "id": "c07e86f542a4",
+    "text": "How would you design a real-time fraud detection system for a mobile banking app with millions of daily transactions?",
+    "topic": "system_design",
+    "difficulty": "hard",
+    "hint": "Emphasize ultra-low latency requirements, streaming feature aggregation, and hybrid ML models. Balance false positives with user friction while maintaining high availability.",
+    "source_url": "https://knok.work/blog/chime-machine-learning-engineer-interview.html",
+    "source_name": "knok.work",
+    "fresh": true
+   },
+   {
+    "id": "e8f3b5d9d2a7",
+    "text": "What is the normal distribution and its functions?",
+    "topic": "stats_math",
+    "difficulty": "easy",
+    "hint": "Describe the bell-shaped Gaussian curve parameterized by mean and variance. Mention its role in modeling natural phenomena and providing foundational assumptions for statistical inference.",
+    "source_url": "https://github.com/amitshekhariitbhu/machine-learning-interview-questions/blob/HEAD/README.md",
+    "source_name": "amitshekhariitbhu/machine-learning-interview-questions",
+    "fresh": false
+   },
+   {
+    "id": "13bec99eea6f",
+    "text": "What is the Central Limit Theorem(CLT)? Why is it important?",
+    "topic": "stats_math",
+    "difficulty": "easy",
+    "hint": "State that the CLT proves the sum of independent random variables approaches a normal distribution. Explain its importance for hypothesis testing and constructing confidence intervals.",
+    "source_url": "https://github.com/amitshekhariitbhu/machine-learning-interview-questions/blob/HEAD/README.md",
+    "source_name": "amitshekhariitbhu/machine-learning-interview-questions",
+    "fresh": false
+   },
+   {
+    "id": "56f1c32f22ee",
+    "text": "How would you build an execution-based eval for a code-generation feature?",
+    "topic": "coding",
+    "difficulty": "medium",
+    "hint": "Describe secure, isolated containerized sandboxes for running generated code against test suites. Detail handling infinite loops, resource limits, and asserting functional correctness.",
+    "source_url": "https://github.com/ombharatiya/AI-Engineer-Interview-Questions/blob/HEAD/07-evaluation-and-observability/questions.md",
+    "source_name": "ombharatiya/AI-Engineer-Interview-Questions",
+    "fresh": false
+   }
+  ],
+  "deep_dive": {
+   "id": "eb5196e82302",
+   "text": "A RAG system works perfectly with 10,000 documents, but breaks when scaled to 1 million documents. What breaks first and how would you redesign the architecture?",
+   "answer": "When scaling a RAG system from 10k to 1M documents, the first component to fail is typically the retriever's precision and recall, followed by context window pollution. As the corpus grows, flat vector searches suffer from increased false positives, and dense retrievers struggle to surface nuanced semantic matches among millions of vectors.\n\nTo redesign the architecture, I would implement a hybrid search approach combining dense vector embeddings with sparse keyword search like BM25. This ensures exact lexical matches are not drowned out by semantic approximations in massive datasets.\n\nNext, I would introduce a hierarchical retrieval architecture. Instead of searching all 1M raw chunks directly, the system first retrieves relevant document summaries or chapters, and then drills down into specific child chunks within those filtered documents.\n\nFinally, I would add a cross-encoder neural re-ranker between the retrieval and generation phases. The retriever pulls top-100 candidates efficiently using approximate nearest neighbors, and the re-ranker scores them accurately against the query, passing only the top-5 high-precision chunks to the LLM to prevent context pollution."
+  },
+  "campaign_id": null
  }
 ]
