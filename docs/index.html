@@ -56,14 +56,14 @@
 <div class="wrap">
   <p class="section-label">Latest issue</p>
   <article class="issue"><header class="issue-head">
-  <p class="kicker">Issue #7 · Dec 4, 2026 · 15 questions</p>
-  <h2 class="issue-title">Scaling RAG, KV caches and teleoperation imitation</h2>
+  <p class="kicker">Issue #8 · Dec 7, 2026 · 15 questions</p>
+  <h2 class="issue-title">Active learning, RAG synthesis fixes and KV caches</h2>
   <p class="lede">Answer each one out loud before opening the hint. Anything you can't explain clearly in two minutes goes on your study list.</p>
-  <p class="issue-actions"><a class="btn btn-ghost btn-small" href="pdf/issue-7.pdf" download>
+  <p class="issue-actions"><a class="btn btn-ghost btn-small" href="pdf/issue-8.pdf" download>
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>
     Download PDF with hints</a></p>
   <nav class="jump" aria-label="Topics in this issue">
-<a href="#t-7-ml_fundamentals">ML Fundamentals <span>1</span></a><a href="#t-7-deep_learning">Deep Learning <span>2</span></a><a href="#t-7-llms">LLMs &amp; Transformers <span>1</span></a><a href="#t-7-rag_agents">RAG &amp; Agents <span>3</span></a><a href="#t-7-mlops">MLOps &amp; Production <span>2</span></a><a href="#t-7-system_design">ML / AI System Design <span>3</span></a><a href="#t-7-stats_math">Stats &amp; Math <span>2</span></a><a href="#t-7-coding">Coding &amp; Implementation <span>1</span></a>  </nav>
+<a href="#t-8-ml_fundamentals">ML Fundamentals <span>1</span></a><a href="#t-8-deep_learning">Deep Learning <span>1</span></a><a href="#t-8-llms">LLMs &amp; Transformers <span>3</span></a><a href="#t-8-rag_agents">RAG &amp; Agents <span>3</span></a><a href="#t-8-mlops">MLOps &amp; Production <span>2</span></a><a href="#t-8-system_design">ML / AI System Design <span>3</span></a><a href="#t-8-stats_math">Stats &amp; Math <span>1</span></a><a href="#t-8-coding">Coding &amp; Implementation <span>1</span></a>  </nav>
 </header>
 
 <div class="progress" data-total="15" aria-live="polite">
@@ -71,258 +71,258 @@
   <p><strong class="progress-n">0</strong> of 15 you can answer</p>
 </div>
 
-<section class="deep" aria-labelledby="deep-7">
+<section class="deep" aria-labelledby="deep-8">
   <p class="kicker">Deep dive</p>
-  <h2 id="deep-7">A RAG system works perfectly with 10,000 documents, but breaks when scaled to 1 million documents. What breaks first and how would you redesign the architecture?</h2>
+  <h2 id="deep-8">How would you improve a RAG system when the retrieved chunks are relevant but the generated answer is still incorrect?</h2>
   <details class="deep-answer"><summary>Try it first, then read a model answer</summary>
-<p>When scaling a RAG system from 10k to 1M documents, the first component to fail is typically the retriever&#39;s precision and recall, followed by context window pollution. As the corpus grows, flat vector searches suffer from increased false positives, and dense retrievers struggle to surface nuanced semantic matches among millions of vectors.</p><p>To redesign the architecture, I would implement a hybrid search approach combining dense vector embeddings with sparse keyword search like BM25. This ensures exact lexical matches are not drowned out by semantic approximations in massive datasets.</p><p>Next, I would introduce a hierarchical retrieval architecture. Instead of searching all 1M raw chunks directly, the system first retrieves relevant document summaries or chapters, and then drills down into specific child chunks within those filtered documents.</p><p>Finally, I would add a cross-encoder neural re-ranker between the retrieval and generation phases. The retriever pulls top-100 candidates efficiently using approximate nearest neighbors, and the re-ranker scores them accurately against the query, passing only the top-5 high-precision chunks to the LLM to prevent context pollution.</p>  </details>
+<p>When retrieved chunks contain the correct information but the generated answer fails, the bottleneck is downstream in synthesis or context utilization. I would first diagnose whether the LLM is suffering from lost-in-the-middle phenomena, context overload, or instruction-following failures. Restructuring the prompt to place the most critical chunks at the very beginning or end of the context window often resolves positional bias issues.</p><p>Next, I would refine the generator prompt and decoding parameters. Lowering the temperature reduces hallucination when strict adherence to context is required. I would also add explicit negative constraints instructing the model to rely solely on the provided context and to state clearly when information is missing rather than extrapolating.</p><p>If prompt engineering proves insufficient, I would implement context compression or reranking to reduce noise density in the prompt. When budget and domain specificity permit, fine-tuning an open-source LLM on domain-specific instruction-following tasks for RAG synthesis drastically improves its ability to faithfully extract answers from retrieved text without drifting.</p>  </details>
 </section>
 
-<section class="topic" id="t-7-ml_fundamentals">
+<section class="topic" id="t-8-ml_fundamentals">
   <h2 class="topic-h">ML Fundamentals</h2>
   <ol class="qs">
-<li class="q" id="q-029c2eec027b" data-qid="029c2eec027b">
+<li class="q" id="q-ffef673684b6" data-qid="ffef673684b6">
   <span class="q-num" aria-hidden="true">01</span>
   <div class="q-body">
-    <p class="q-text">Behaviour cloning on teleoperation data has a well-known failure mode. What is it, and what do you do about it on a real humanoid?</p>
+    <p class="q-text">You have 10M unlabelled examples and budget for 20k labels. How do you spend it?</p>
     <div class="q-meta">
       <span class="diff diff-hard"><span class="dot" aria-hidden="true"></span>Hard</span>
+      <a class="src" href="https://github.com/ombharatiya/AI-Engineer-Interview-Questions/blob/HEAD/01-ml-and-dl-foundations/questions.md" rel="noopener" target="_blank">via GitHub · AI Engineer Interview Questions</a>
+    </div>
+    <div class="q-actions">
+      <details class="hint"><summary><span class="closed-label">Show hint</span><span class="open-label">Hide hint</span></summary><p><strong>A strong answer covers:</strong> Mention active learning strategies like uncertainty sampling or core-set selection to maximize information density. Propose a balanced mix of stratified sampling and diversity-based clustering over the 10M pool.</p></details>
+      <label class="know"><input type="checkbox" data-know="ffef673684b6"> <span>I can answer this</span></label>
+    </div>
+  </div>
+</li>
+  </ol>
+</section>
+<section class="topic" id="t-8-deep_learning">
+  <h2 class="topic-h">Deep Learning</h2>
+  <ol class="qs">
+<li class="q" id="q-212b2d5cace7" data-qid="212b2d5cace7">
+  <span class="q-num" aria-hidden="true">02</span>
+  <div class="q-body">
+    <p class="q-text">Explain how you would quantize a deep learning model for deployment on a mobile chip and what trade-offs you consider.</p>
+    <div class="q-meta">
+      <span class="diff diff-medium"><span class="dot" aria-hidden="true"></span>Medium</span>
+<span class="fresh">Asked this week</span>      <a class="src" href="https://knok.work/blog/qualcomm-machine-learning-engineer-interview.html" rel="noopener" target="_blank">via knok.work</a>
+    </div>
+    <div class="q-actions">
+      <details class="hint"><summary><span class="closed-label">Show hint</span><span class="open-label">Hide hint</span></summary><p><strong>A strong answer covers:</strong> Discuss Post-Training Quantization (PTQ) versus Quantization-Aware Training (QAT). Address INT8/INT4 trade-offs, accuracy degradation, hardware support, and calibration data.</p></details>
+      <label class="know"><input type="checkbox" data-know="212b2d5cace7"> <span>I can answer this</span></label>
+    </div>
+  </div>
+</li>
+  </ol>
+</section>
+<section class="topic" id="t-8-llms">
+  <h2 class="topic-h">LLMs &amp; Transformers</h2>
+  <ol class="qs">
+<li class="q" id="q-d164263c10b3" data-qid="d164263c10b3">
+  <span class="q-num" aria-hidden="true">03</span>
+  <div class="q-body">
+    <p class="q-text">What is semantic caching and how is it useful in LLM serving?</p>
+    <div class="q-meta">
+      <span class="diff diff-medium"><span class="dot" aria-hidden="true"></span>Medium</span>
+<span class="fresh">Asked this week</span>      <a class="src" href="https://www.linkedin.com/posts/khushalkumar_machinelearning-llm-interviewprep-activity-7531688651144085504-hgnl" rel="noopener" target="_blank">via LinkedIn</a>
+    </div>
+    <div class="q-actions">
+      <details class="hint"><summary><span class="closed-label">Show hint</span><span class="open-label">Hide hint</span></summary><p><strong>A strong answer covers:</strong> Explain that semantic caching stores query-response pairs using vector similarity rather than exact text matching. Highlight latency reduction, cost savings, and threshold tuning.</p></details>
+      <label class="know"><input type="checkbox" data-know="d164263c10b3"> <span>I can answer this</span></label>
+    </div>
+  </div>
+</li>
+<li class="q" id="q-31bbf126ca19" data-qid="31bbf126ca19">
+  <span class="q-num" aria-hidden="true">04</span>
+  <div class="q-body">
+    <p class="q-text">What are scaling laws (Chinchilla), and how do they guide model size vs training data decisions?</p>
+    <div class="q-meta">
+      <span class="diff diff-medium"><span class="dot" aria-hidden="true"></span>Medium</span>
+      <a class="src" href="https://github.com/amitshekhariitbhu/ai-engineering-interview-questions/blob/HEAD/README.md" rel="noopener" target="_blank">via GitHub · ai engineering interview questions</a>
+    </div>
+    <div class="q-actions">
+      <details class="hint"><summary><span class="closed-label">Show hint</span><span class="open-label">Hide hint</span></summary><p><strong>A strong answer covers:</strong> Reference Chinchilla scaling laws stating that model size and training tokens should scale equally. Explain optimal token-to-parameter ratios and budget allocation for compute-optimal training.</p></details>
+      <label class="know"><input type="checkbox" data-know="31bbf126ca19"> <span>I can answer this</span></label>
+    </div>
+  </div>
+</li>
+<li class="q" id="q-5e447841d2f0" data-qid="5e447841d2f0">
+  <span class="q-num" aria-hidden="true">05</span>
+  <div class="q-body">
+    <p class="q-text">Why does doubling the context length roughly double the KV-cache memory during transformer inference?</p>
+    <div class="q-meta">
+      <span class="diff diff-medium"><span class="dot" aria-hidden="true"></span>Medium</span>
+<span class="fresh">Asked this week</span>      <a class="src" href="https://www.instagram.com/reel/DgK76IfoPZ6" rel="noopener" target="_blank">via instagram.com</a>
+    </div>
+    <div class="q-actions">
+      <details class="hint"><summary><span class="closed-label">Show hint</span><span class="open-label">Hide hint</span></summary><p><strong>A strong answer covers:</strong> Explain that KV-cache stores keys and values for all previous tokens across all layers and attention heads. Since sequence length scales linearly with context, memory consumption scales proportionally.</p></details>
+      <label class="know"><input type="checkbox" data-know="5e447841d2f0"> <span>I can answer this</span></label>
+    </div>
+  </div>
+</li>
+  </ol>
+</section>
+<section class="topic" id="t-8-rag_agents">
+  <h2 class="topic-h">RAG &amp; Agents</h2>
+  <ol class="qs">
+<li class="q" id="q-e065d95a8171" data-qid="e065d95a8171">
+  <span class="q-num" aria-hidden="true">06</span>
+  <div class="q-body">
+    <p class="q-text">How would you improve a RAG system when the retrieved chunks are relevant but the generated answer is still incorrect?</p>
+    <div class="q-meta">
+      <span class="diff diff-medium"><span class="dot" aria-hidden="true"></span>Medium</span>
+<span class="fresh">Asked this week</span>      <a class="src" href="https://www.linkedin.com/posts/samarasimhapeyala_ai-generativeai-agenticai-activity-7533461075229569024-VaZp" rel="noopener" target="_blank">via LinkedIn</a>
+    </div>
+    <div class="q-actions">
+      <details class="hint"><summary><span class="closed-label">Show hint</span><span class="open-label">Hide hint</span></summary><p><strong>A strong answer covers:</strong> Discuss generator prompt engineering, temperature tuning, and fine-tuning the LLM to better follow retrieval context. Mention adding rerankers, context compression, or Chain-of-Thought prompting.</p></details>
+      <label class="know"><input type="checkbox" data-know="e065d95a8171"> <span>I can answer this</span></label>
+    </div>
+  </div>
+</li>
+<li class="q" id="q-5d12ec8311a0" data-qid="5d12ec8311a0">
+  <span class="q-num" aria-hidden="true">07</span>
+  <div class="q-body">
+    <p class="q-text">How would you chunk and embed heterogeneous enterprise content: Slack threads, Jira tickets, Google Docs, PDFs?</p>
+    <div class="q-meta">
+      <span class="diff diff-medium"><span class="dot" aria-hidden="true"></span>Medium</span>
       <a class="src" href="https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/HEAD/README.md" rel="noopener" target="_blank">via GitHub · ai engineering interview questions company wise</a>
     </div>
     <div class="q-actions">
-      <details class="hint"><summary><span class="closed-label">Show hint</span><span class="open-label">Hide hint</span></summary><p><strong>A strong answer covers:</strong> Mention covariate shift and compounding errors from out-of-distribution states. Address this using data augmentation, domain randomization, and iterative data collection via dagger.</p></details>
-      <label class="know"><input type="checkbox" data-know="029c2eec027b"> <span>I can answer this</span></label>
+      <details class="hint"><summary><span class="closed-label">Show hint</span><span class="open-label">Hide hint</span></summary><p><strong>A strong answer covers:</strong> Emphasize source-specific parsing strategies, hierarchical chunking respecting semantic boundaries, and metadata enrichment. Discuss embedding models aligned with multi-modal or tabular content.</p></details>
+      <label class="know"><input type="checkbox" data-know="5d12ec8311a0"> <span>I can answer this</span></label>
     </div>
   </div>
 </li>
-  </ol>
-</section>
-<section class="topic" id="t-7-deep_learning">
-  <h2 class="topic-h">Deep Learning</h2>
-  <ol class="qs">
-<li class="q" id="q-01fa9a0fc1a5" data-qid="01fa9a0fc1a5">
-  <span class="q-num" aria-hidden="true">02</span>
-  <div class="q-body">
-    <p class="q-text">What is the attention mechanism in Transformers?</p>
-    <div class="q-meta">
-      <span class="diff diff-medium"><span class="dot" aria-hidden="true"></span>Medium</span>
-<span class="fresh">Asked this week</span>      <a class="src" href="https://www.linkedin.com/posts/ronak-k-2b1974214_deeplearning-aiengineer-dlinterview-activity-7526593143937523712-mc95" rel="noopener" target="_blank">via LinkedIn</a>
-    </div>
-    <div class="q-actions">
-      <details class="hint"><summary><span class="closed-label">Show hint</span><span class="open-label">Hide hint</span></summary><p><strong>A strong answer covers:</strong> Mention how attention computes weighted representations using query, key, and value vectors. Explain that it allows models to dynamically weigh relationships between tokens regardless of their distance.</p></details>
-      <label class="know"><input type="checkbox" data-know="01fa9a0fc1a5"> <span>I can answer this</span></label>
-    </div>
-  </div>
-</li>
-<li class="q" id="q-7ce94aad3ced" data-qid="7ce94aad3ced">
-  <span class="q-num" aria-hidden="true">03</span>
-  <div class="q-body">
-    <p class="q-text">Why can&#39;t a single perceptron solve the XOR problem?</p>
-    <div class="q-meta">
-      <span class="diff diff-medium"><span class="dot" aria-hidden="true"></span>Medium</span>
-      <a class="src" href="https://github.com/amitshekhariitbhu/machine-learning-interview-questions/blob/HEAD/README.md" rel="noopener" target="_blank">via GitHub · machine learning interview questions</a>
-    </div>
-    <div class="q-actions">
-      <details class="hint"><summary><span class="closed-label">Show hint</span><span class="open-label">Hide hint</span></summary><p><strong>A strong answer covers:</strong> Explain that a single perceptron forms a linear decision boundary. Point out that the XOR function is not linearly separable, requiring multi-layer networks with non-linear activations.</p></details>
-      <label class="know"><input type="checkbox" data-know="7ce94aad3ced"> <span>I can answer this</span></label>
-    </div>
-  </div>
-</li>
-  </ol>
-</section>
-<section class="topic" id="t-7-llms">
-  <h2 class="topic-h">LLMs &amp; Transformers</h2>
-  <ol class="qs">
-<li class="q" id="q-d224ebb3e94b" data-qid="d224ebb3e94b">
-  <span class="q-num" aria-hidden="true">04</span>
-  <div class="q-body">
-    <p class="q-text">Same model, same prompts, same agentic coding benchmark, and your two clusters disagree by six points. What is infrastructure noise, and how do you run and report agent evals so the number means something?</p>
-    <div class="q-meta">
-      <span class="diff diff-hard"><span class="dot" aria-hidden="true"></span>Hard</span>
-      <a class="src" href="https://github.com/ombharatiya/AI-Engineer-Interview-Questions/blob/HEAD/07-evaluation-and-observability/questions.md" rel="noopener" target="_blank">via GitHub · AI Engineer Interview Questions</a>
-    </div>
-    <div class="q-actions">
-      <details class="hint"><summary><span class="closed-label">Show hint</span><span class="open-label">Hide hint</span></summary><p><strong>A strong answer covers:</strong> Define infra noise as hardware variance, backend model version drifting, and non-deterministic agent loops. Mitigate by pinning seeds, using identical containerized environments, and reporting confidence intervals.</p></details>
-      <label class="know"><input type="checkbox" data-know="d224ebb3e94b"> <span>I can answer this</span></label>
-    </div>
-  </div>
-</li>
-  </ol>
-</section>
-<section class="topic" id="t-7-rag_agents">
-  <h2 class="topic-h">RAG &amp; Agents</h2>
-  <ol class="qs">
-<li class="q" id="q-a60f61098968" data-qid="a60f61098968">
-  <span class="q-num" aria-hidden="true">05</span>
-  <div class="q-body">
-    <p class="q-text">Your RAG system needs per-user access control on internal documents. How do you implement it?</p>
-    <div class="q-meta">
-      <span class="diff diff-medium"><span class="dot" aria-hidden="true"></span>Medium</span>
-      <a class="src" href="https://github.com/amitshekhariitbhu/ai-engineering-interview-questions/blob/HEAD/README.md" rel="noopener" target="_blank">via GitHub · ai engineering interview questions</a>
-    </div>
-    <div class="q-actions">
-      <details class="hint"><summary><span class="closed-label">Show hint</span><span class="open-label">Hide hint</span></summary><p><strong>A strong answer covers:</strong> Discuss pre-filtering vs post-filtering access control lists during retrieval. Emphasize metadata tagging in vector databases and evaluating permissions before vector similarity search.</p></details>
-      <label class="know"><input type="checkbox" data-know="a60f61098968"> <span>I can answer this</span></label>
-    </div>
-  </div>
-</li>
-<li class="q" id="q-d34439bf8595" data-qid="d34439bf8595">
-  <span class="q-num" aria-hidden="true">06</span>
-  <div class="q-body">
-    <p class="q-text">How do you evaluate and test AI agents?</p>
-    <div class="q-meta">
-      <span class="diff diff-hard"><span class="dot" aria-hidden="true"></span>Hard</span>
-<span class="fresh">Asked this week</span>      <a class="src" href="https://github.com/amitshekhariitbhu/ai-engineering-interview-questions/blob/HEAD/README.md" rel="noopener" target="_blank">via GitHub · ai engineering interview questions</a>
-    </div>
-    <div class="q-actions">
-      <details class="hint"><summary><span class="closed-label">Show hint</span><span class="open-label">Hide hint</span></summary><p><strong>A strong answer covers:</strong> Cover multi-layered evaluation including unit testing tools, trajectory logging, LLM-as-a-judge, and deterministic sandbox environments. Emphasize tracking task success rates and cost metrics.</p></details>
-      <label class="know"><input type="checkbox" data-know="d34439bf8595"> <span>I can answer this</span></label>
-    </div>
-  </div>
-</li>
-<li class="q" id="q-f2532e39192f" data-qid="f2532e39192f">
-  <span class="q-num" aria-hidden="true">07</span>
-  <div class="q-body">
-    <p class="q-text">How would you design an AI agent system to prevent indirect prompt injection from malicious web pages or files without relying solely on system prompts?</p>
-    <div class="q-meta">
-      <span class="diff diff-hard"><span class="dot" aria-hidden="true"></span>Hard</span>
-<span class="fresh">Asked this week</span>      <a class="src" href="https://x.com/avinxshKD/status/2124172902446825817" rel="noopener" target="_blank">via X</a>
-    </div>
-    <div class="q-actions">
-      <details class="hint"><summary><span class="closed-label">Show hint</span><span class="open-label">Hide hint</span></summary><p><strong>A strong answer covers:</strong> Propose architectural separation like dual-LLM setups, data sanitization pipelines, and privileged instruction sandboxing. Isolate untrusted content from the primary execution controller using structured parsing.</p></details>
-      <label class="know"><input type="checkbox" data-know="f2532e39192f"> <span>I can answer this</span></label>
-    </div>
-  </div>
-</li>
-  </ol>
-</section>
-<section class="topic" id="t-7-mlops">
-  <h2 class="topic-h">MLOps &amp; Production</h2>
-  <ol class="qs">
-<li class="q" id="q-bbebcab87320" data-qid="bbebcab87320">
+<li class="q" id="q-9884c0087329" data-qid="9884c0087329">
   <span class="q-num" aria-hidden="true">08</span>
   <div class="q-body">
-    <p class="q-text">How do you monitor and profile LLM inference in production (TTFT, inter-token latency, GPU utilization)?</p>
+    <p class="q-text">What are the trade-offs of using a multi-agent architecture versus a single agent, and when is it a bad idea to use multiple agents?</p>
     <div class="q-meta">
-      <span class="diff diff-medium"><span class="dot" aria-hidden="true"></span>Medium</span>
+      <span class="diff diff-hard"><span class="dot" aria-hidden="true"></span>Hard</span>
+<span class="fresh">Asked this week</span>      <a class="src" href="https://www.linkedin.com/posts/naresh-edagotti-6a71a1233_ai-agents-ruined-my-interview-not-because-activity-7527550965562970113-jhKH" rel="noopener" target="_blank">via LinkedIn</a>
+    </div>
+    <div class="q-actions">
+      <details class="hint"><summary><span class="closed-label">Show hint</span><span class="open-label">Hide hint</span></summary><p><strong>A strong answer covers:</strong> Compare single and multi-agent workflows across latency, token overhead, and error propagation. Warn against multi-agent setups when tasks are simple or deterministic due to coordination failure risks.</p></details>
+      <label class="know"><input type="checkbox" data-know="9884c0087329"> <span>I can answer this</span></label>
+    </div>
+  </div>
+</li>
+  </ol>
+</section>
+<section class="topic" id="t-8-mlops">
+  <h2 class="topic-h">MLOps &amp; Production</h2>
+  <ol class="qs">
+<li class="q" id="q-c2a0eb367b95" data-qid="c2a0eb367b95">
+  <span class="q-num" aria-hidden="true">09</span>
+  <div class="q-body">
+    <p class="q-text">What is a model registry, and why is it important?</p>
+    <div class="q-meta">
+      <span class="diff diff-easy"><span class="dot" aria-hidden="true"></span>Easy</span>
+      <a class="src" href="https://github.com/amitshekhariitbhu/machine-learning-interview-questions/blob/HEAD/README.md" rel="noopener" target="_blank">via GitHub · machine learning interview questions</a>
+    </div>
+    <div class="q-actions">
+      <details class="hint"><summary><span class="closed-label">Show hint</span><span class="open-label">Hide hint</span></summary><p><strong>A strong answer covers:</strong> Define a model registry as the centralized source of truth for model artifacts, metrics, and lineage. Explain its role in reproducibility, governance, and promotion to production.</p></details>
+      <label class="know"><input type="checkbox" data-know="c2a0eb367b95"> <span>I can answer this</span></label>
+    </div>
+  </div>
+</li>
+<li class="q" id="q-c78f6d69a30f" data-qid="c78f6d69a30f">
+  <span class="q-num" aria-hidden="true">10</span>
+  <div class="q-body">
+    <p class="q-text">How do you implement rate limiting and throttling for LLM APIs?</p>
+    <div class="q-meta">
+      <span class="diff diff-easy"><span class="dot" aria-hidden="true"></span>Easy</span>
       <a class="src" href="https://github.com/amitshekhariitbhu/ai-engineering-interview-questions/blob/HEAD/README.md" rel="noopener" target="_blank">via GitHub · ai engineering interview questions</a>
     </div>
     <div class="q-actions">
-      <details class="hint"><summary><span class="closed-label">Show hint</span><span class="open-label">Hide hint</span></summary><p><strong>A strong answer covers:</strong> Detail metrics like TTFT, ITL, and KV cache hit rates using monitoring stacks like Prometheus. Explain how batching strategies and continuous batching directly impact GPU utilization.</p></details>
-      <label class="know"><input type="checkbox" data-know="bbebcab87320"> <span>I can answer this</span></label>
-    </div>
-  </div>
-</li>
-<li class="q" id="q-3413934fc08f" data-qid="3413934fc08f">
-  <span class="q-num" aria-hidden="true">09</span>
-  <div class="q-body">
-    <p class="q-text">How would you build and maintain a feature store for a financial ML platform?</p>
-    <div class="q-meta">
-      <span class="diff diff-hard"><span class="dot" aria-hidden="true"></span>Hard</span>
-<span class="fresh">Asked this week</span>      <a class="src" href="https://knok.work/blog/chime-machine-learning-engineer-interview.html" rel="noopener" target="_blank">via knok.work</a>
-    </div>
-    <div class="q-actions">
-      <details class="hint"><summary><span class="closed-label">Show hint</span><span class="open-label">Hide hint</span></summary><p><strong>A strong answer covers:</strong> Focus on dual-storage architecture for point-in-time correctness, low-latency online serving, and offline batch training. Emphasize preventing data leakage and ensuring schema consistency.</p></details>
-      <label class="know"><input type="checkbox" data-know="3413934fc08f"> <span>I can answer this</span></label>
+      <details class="hint"><summary><span class="closed-label">Show hint</span><span class="open-label">Hide hint</span></summary><p><strong>A strong answer covers:</strong> Cover token-bucket algorithms, request rate limits, and concurrent request caps. Discuss handling LLM-specific costs like prompt token counts versus output generation limits.</p></details>
+      <label class="know"><input type="checkbox" data-know="c78f6d69a30f"> <span>I can answer this</span></label>
     </div>
   </div>
 </li>
   </ol>
 </section>
-<section class="topic" id="t-7-system_design">
+<section class="topic" id="t-8-system_design">
   <h2 class="topic-h">ML / AI System Design</h2>
   <ol class="qs">
-<li class="q" id="q-f1b0a00af33a" data-qid="f1b0a00af33a">
-  <span class="q-num" aria-hidden="true">10</span>
-  <div class="q-body">
-    <p class="q-text">What is the primary business objective of the click prediction system?</p>
-    <div class="q-meta">
-      <span class="diff diff-easy"><span class="dot" aria-hidden="true"></span>Easy</span>
-      <a class="src" href="https://github.com/alirezadir/machine-learning-interviews/blob/HEAD/src/MLSD/mlsd-ads-ranking.md" rel="noopener" target="_blank">via GitHub · machine learning interviews</a>
-    </div>
-    <div class="q-actions">
-      <details class="hint"><summary><span class="closed-label">Show hint</span><span class="open-label">Hide hint</span></summary><p><strong>A strong answer covers:</strong> Explain that the business objective maximizes revenue or user engagement by ranking relevant ads. Connect click-through rate optimization to advertiser value and platform ecosystem health.</p></details>
-      <label class="know"><input type="checkbox" data-know="f1b0a00af33a"> <span>I can answer this</span></label>
-    </div>
-  </div>
-</li>
-<li class="q" id="q-eb5196e82302" data-qid="eb5196e82302">
+<li class="q" id="q-a7a31ab19ad3" data-qid="a7a31ab19ad3">
   <span class="q-num" aria-hidden="true">11</span>
   <div class="q-body">
-    <p class="q-text">A RAG system works perfectly with 10,000 documents, but breaks when scaled to 1 million documents. What breaks first and how would you redesign the architecture?</p>
+    <p class="q-text">Latency requirements - 200msec?</p>
     <div class="q-meta">
-      <span class="diff diff-hard"><span class="dot" aria-hidden="true"></span>Hard</span>
-<span class="fresh">Asked this week</span>      <a class="src" href="https://www.linkedin.com/posts/naresh-edagotti-6a71a1233_rag-ruined-my-ai-interview-not-because-rag-activity-7529004398686081024-4Add" rel="noopener" target="_blank">via LinkedIn</a>
+      <span class="diff diff-easy"><span class="dot" aria-hidden="true"></span>Easy</span>
+      <a class="src" href="https://github.com/alirezadir/machine-learning-interviews/blob/HEAD/src/MLSD/mlsd-event-recom.md" rel="noopener" target="_blank">via GitHub · machine learning interviews</a>
     </div>
     <div class="q-actions">
-      <details class="hint"><summary><span class="closed-label">Show hint</span><span class="open-label">Hide hint</span></summary><p><strong>A strong answer covers:</strong> Discuss retriever recall degradation, false positive pollution, and context window limits. Propose hierarchical retrieval, hybrid search, and re-ranking models.</p></details>
-      <label class="know"><input type="checkbox" data-know="eb5196e82302"> <span>I can answer this</span></label>
+      <details class="hint"><summary><span class="closed-label">Show hint</span><span class="open-label">Hide hint</span></summary><p><strong>A strong answer covers:</strong> Focus on model distillation, speculative decoding, smaller parameter footprints, and hardware acceleration. Mention streaming responses and network overhead minimization.</p></details>
+      <label class="know"><input type="checkbox" data-know="a7a31ab19ad3"> <span>I can answer this</span></label>
     </div>
   </div>
 </li>
-<li class="q" id="q-c07e86f542a4" data-qid="c07e86f542a4">
+<li class="q" id="q-c2341e777356" data-qid="c2341e777356">
   <span class="q-num" aria-hidden="true">12</span>
   <div class="q-body">
-    <p class="q-text">How would you design a real-time fraud detection system for a mobile banking app with millions of daily transactions?</p>
+    <p class="q-text">Design an LLM serving platform with efficient batching and GPU utilization.</p>
     <div class="q-meta">
       <span class="diff diff-hard"><span class="dot" aria-hidden="true"></span>Hard</span>
-<span class="fresh">Asked this week</span>      <a class="src" href="https://knok.work/blog/chime-machine-learning-engineer-interview.html" rel="noopener" target="_blank">via knok.work</a>
+<span class="fresh">Asked this week</span>      <a class="src" href="https://www.linkedin.com/posts/lamhotsiagian_you-should-never-walk-into-an-ai-engineering-activity-7527639151643611136-Ip5v" rel="noopener" target="_blank">via LinkedIn</a>
     </div>
     <div class="q-actions">
-      <details class="hint"><summary><span class="closed-label">Show hint</span><span class="open-label">Hide hint</span></summary><p><strong>A strong answer covers:</strong> Emphasize ultra-low latency requirements, streaming feature aggregation, and hybrid ML models. Balance false positives with user friction while maintaining high availability.</p></details>
-      <label class="know"><input type="checkbox" data-know="c07e86f542a4"> <span>I can answer this</span></label>
+      <details class="hint"><summary><span class="closed-label">Show hint</span><span class="open-label">Hide hint</span></summary><p><strong>A strong answer covers:</strong> Explain continuous batching (iteration-level scheduling) and PagedAttention to eliminate memory fragmentation. Detail how these maximize GPU compute density and throughput.</p></details>
+      <label class="know"><input type="checkbox" data-know="c2341e777356"> <span>I can answer this</span></label>
     </div>
   </div>
 </li>
-  </ol>
-</section>
-<section class="topic" id="t-7-stats_math">
-  <h2 class="topic-h">Stats &amp; Math</h2>
-  <ol class="qs">
-<li class="q" id="q-e8f3b5d9d2a7" data-qid="e8f3b5d9d2a7">
+<li class="q" id="q-01355fff8b99" data-qid="01355fff8b99">
   <span class="q-num" aria-hidden="true">13</span>
   <div class="q-body">
-    <p class="q-text">What is the normal distribution and its functions?</p>
+    <p class="q-text">Design an LLM serving system that balances latency, cost, scalability, and safety for production traffic.</p>
     <div class="q-meta">
-      <span class="diff diff-easy"><span class="dot" aria-hidden="true"></span>Easy</span>
-      <a class="src" href="https://github.com/amitshekhariitbhu/machine-learning-interview-questions/blob/HEAD/README.md" rel="noopener" target="_blank">via GitHub · machine learning interview questions</a>
+      <span class="diff diff-hard"><span class="dot" aria-hidden="true"></span>Hard</span>
+<span class="fresh">Asked this week</span>      <a class="src" href="https://dataford.io/questions/lists/top-30-system-design-questions" rel="noopener" target="_blank">via dataford.io</a>
     </div>
     <div class="q-actions">
-      <details class="hint"><summary><span class="closed-label">Show hint</span><span class="open-label">Hide hint</span></summary><p><strong>A strong answer covers:</strong> Describe the bell-shaped Gaussian curve parameterized by mean and variance. Mention its role in modeling natural phenomena and providing foundational assumptions for statistical inference.</p></details>
-      <label class="know"><input type="checkbox" data-know="e8f3b5d9d2a7"> <span>I can answer this</span></label>
-    </div>
-  </div>
-</li>
-<li class="q" id="q-13bec99eea6f" data-qid="13bec99eea6f">
-  <span class="q-num" aria-hidden="true">14</span>
-  <div class="q-body">
-    <p class="q-text">What is the Central Limit Theorem(CLT)? Why is it important?</p>
-    <div class="q-meta">
-      <span class="diff diff-easy"><span class="dot" aria-hidden="true"></span>Easy</span>
-      <a class="src" href="https://github.com/amitshekhariitbhu/machine-learning-interview-questions/blob/HEAD/README.md" rel="noopener" target="_blank">via GitHub · machine learning interview questions</a>
-    </div>
-    <div class="q-actions">
-      <details class="hint"><summary><span class="closed-label">Show hint</span><span class="open-label">Hide hint</span></summary><p><strong>A strong answer covers:</strong> State that the CLT proves the sum of independent random variables approaches a normal distribution. Explain its importance for hypothesis testing and constructing confidence intervals.</p></details>
-      <label class="know"><input type="checkbox" data-know="13bec99eea6f"> <span>I can answer this</span></label>
+      <details class="hint"><summary><span class="closed-label">Show hint</span><span class="open-label">Hide hint</span></summary><p><strong>A strong answer covers:</strong> Discuss multi-tier caching, dynamic batching, autoscaling infrastructure, and safety guardrails. Highlight trade-offs between throughput maximization and strict P99 latency SLAs.</p></details>
+      <label class="know"><input type="checkbox" data-know="01355fff8b99"> <span>I can answer this</span></label>
     </div>
   </div>
 </li>
   </ol>
 </section>
-<section class="topic" id="t-7-coding">
-  <h2 class="topic-h">Coding &amp; Implementation</h2>
+<section class="topic" id="t-8-stats_math">
+  <h2 class="topic-h">Stats &amp; Math</h2>
   <ol class="qs">
-<li class="q" id="q-56f1c32f22ee" data-qid="56f1c32f22ee">
-  <span class="q-num" aria-hidden="true">15</span>
+<li class="q" id="q-71182b87799c" data-qid="71182b87799c">
+  <span class="q-num" aria-hidden="true">14</span>
   <div class="q-body">
-    <p class="q-text">How would you build an execution-based eval for a code-generation feature?</p>
+    <p class="q-text">What is double descent, and how does it change the classical story about model size and overfitting?</p>
     <div class="q-meta">
-      <span class="diff diff-medium"><span class="dot" aria-hidden="true"></span>Medium</span>
-      <a class="src" href="https://github.com/ombharatiya/AI-Engineer-Interview-Questions/blob/HEAD/07-evaluation-and-observability/questions.md" rel="noopener" target="_blank">via GitHub · AI Engineer Interview Questions</a>
+      <span class="diff diff-hard"><span class="dot" aria-hidden="true"></span>Hard</span>
+      <a class="src" href="https://github.com/ombharatiya/AI-Engineer-Interview-Questions/blob/HEAD/01-ml-and-dl-foundations/questions.md" rel="noopener" target="_blank">via GitHub · AI Engineer Interview Questions</a>
     </div>
     <div class="q-actions">
-      <details class="hint"><summary><span class="closed-label">Show hint</span><span class="open-label">Hide hint</span></summary><p><strong>A strong answer covers:</strong> Describe secure, isolated containerized sandboxes for running generated code against test suites. Detail handling infinite loops, resource limits, and asserting functional correctness.</p></details>
-      <label class="know"><input type="checkbox" data-know="56f1c32f22ee"> <span>I can answer this</span></label>
+      <details class="hint"><summary><span class="closed-label">Show hint</span><span class="open-label">Hide hint</span></summary><p><strong>A strong answer covers:</strong> Explain double descent where test error spikes at the interpolation threshold and then drops again in overparameterized regimes. Contrast this with traditional U-shaped bias-variance curves.</p></details>
+      <label class="know"><input type="checkbox" data-know="71182b87799c"> <span>I can answer this</span></label>
+    </div>
+  </div>
+</li>
+  </ol>
+</section>
+<section class="topic" id="t-8-coding">
+  <h2 class="topic-h">Coding &amp; Implementation</h2>
+  <ol class="qs">
+<li class="q" id="q-4f49039e1c40" data-qid="4f49039e1c40">
+  <span class="q-num" aria-hidden="true">15</span>
+  <div class="q-body">
+    <p class="q-text">Can you design and code an optimal algorithm for a problem involving graphs or dynamic programming, and clearly justify the time and space complexity tradeoffs?</p>
+    <div class="q-meta">
+      <span class="diff diff-medium"><span class="dot" aria-hidden="true"></span>Medium</span>
+<span class="fresh">Asked this week</span>      <a class="src" href="https://www.datainterview.com/blog/google-deepmind-machine-learning-engineer-interview" rel="noopener" target="_blank">via datainterview.com</a>
+    </div>
+    <div class="q-actions">
+      <details class="hint"><summary><span class="closed-label">Show hint</span><span class="open-label">Hide hint</span></summary><p><strong>A strong answer covers:</strong> State the problem constraints clearly, pick an optimal algorithmic pattern, and walk through time and space complexities. Write clean, bug-free code with edge-case handling.</p></details>
+      <label class="know"><input type="checkbox" data-know="4f49039e1c40"> <span>I can answer this</span></label>
     </div>
   </div>
 </li>
@@ -333,6 +333,16 @@
   <section class="recent">
     <h2 class="section-h">Earlier issues</h2>
     <ul class="rows"><li class="row">
+  <a href="issues/7.html">
+    <span class="row-num">#7</span>
+    <span class="row-main">
+      <span class="row-title">Scaling RAG, KV caches and teleoperation imitation</span>
+      <span class="row-sub">Dec 4, 2026 · Coding &amp; Implementation, Deep Learning, LLMs &amp; Transformers, ML Fundamentals +4</span>
+    </span>
+    <span class="row-arrow" aria-hidden="true">→</span>
+  </a>
+</li>
+<li class="row">
   <a href="issues/6.html">
     <span class="row-num">#6</span>
     <span class="row-main">
@@ -368,16 +378,6 @@
     <span class="row-main">
       <span class="row-title">RAG &amp; Agents, ML Fundamentals and LLMs &amp; Transformers</span>
       <span class="row-sub">Nov 19, 2026 · Coding &amp; Implementation, Deep Learning, LLMs &amp; Transformers, ML Fundamentals +4</span>
-    </span>
-    <span class="row-arrow" aria-hidden="true">→</span>
-  </a>
-</li>
-<li class="row">
-  <a href="issues/2.html">
-    <span class="row-num">#2</span>
-    <span class="row-main">
-      <span class="row-title">LLMs &amp; Transformers, RAG &amp; Agents and MLOps &amp; Production</span>
-      <span class="row-sub">Nov 16, 2026 · Coding &amp; Implementation, Deep Learning, LLMs &amp; Transformers, ML Fundamentals +4</span>
     </span>
     <span class="row-arrow" aria-hidden="true">→</span>
   </a>

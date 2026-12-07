@@ -1204,5 +1204,179 @@
    "answer": "When scaling a RAG system from 10k to 1M documents, the first component to fail is typically the retriever's precision and recall, followed by context window pollution. As the corpus grows, flat vector searches suffer from increased false positives, and dense retrievers struggle to surface nuanced semantic matches among millions of vectors.\n\nTo redesign the architecture, I would implement a hybrid search approach combining dense vector embeddings with sparse keyword search like BM25. This ensures exact lexical matches are not drowned out by semantic approximations in massive datasets.\n\nNext, I would introduce a hierarchical retrieval architecture. Instead of searching all 1M raw chunks directly, the system first retrieves relevant document summaries or chapters, and then drills down into specific child chunks within those filtered documents.\n\nFinally, I would add a cross-encoder neural re-ranker between the retrieval and generation phases. The retriever pulls top-100 candidates efficiently using approximate nearest neighbors, and the re-ranker scores them accurately against the query, passing only the top-5 high-precision chunks to the LLM to prevent context pollution."
   },
   "campaign_id": 11
+ },
+ {
+  "number": 8,
+  "date": "2026-12-07T18:06:39+00:00",
+  "title": "Active learning, RAG synthesis fixes and KV caches",
+  "subject": "#8: Active learning, RAG synthesis fixes and KV caches",
+  "topics": [
+   "coding",
+   "deep_learning",
+   "llms",
+   "ml_fundamentals",
+   "mlops",
+   "rag_agents",
+   "stats_math",
+   "system_design"
+  ],
+  "questions": [
+   {
+    "id": "ffef673684b6",
+    "text": "You have 10M unlabelled examples and budget for 20k labels. How do you spend it?",
+    "topic": "ml_fundamentals",
+    "difficulty": "hard",
+    "hint": "Mention active learning strategies like uncertainty sampling or core-set selection to maximize information density. Propose a balanced mix of stratified sampling and diversity-based clustering over the 10M pool.",
+    "source_url": "https://github.com/ombharatiya/AI-Engineer-Interview-Questions/blob/HEAD/01-ml-and-dl-foundations/questions.md",
+    "source_name": "ombharatiya/AI-Engineer-Interview-Questions",
+    "fresh": false
+   },
+   {
+    "id": "212b2d5cace7",
+    "text": "Explain how you would quantize a deep learning model for deployment on a mobile chip and what trade-offs you consider.",
+    "topic": "deep_learning",
+    "difficulty": "medium",
+    "hint": "Discuss Post-Training Quantization (PTQ) versus Quantization-Aware Training (QAT). Address INT8/INT4 trade-offs, accuracy degradation, hardware support, and calibration data.",
+    "source_url": "https://knok.work/blog/qualcomm-machine-learning-engineer-interview.html",
+    "source_name": "knok.work",
+    "fresh": true
+   },
+   {
+    "id": "d164263c10b3",
+    "text": "What is semantic caching and how is it useful in LLM serving?",
+    "topic": "llms",
+    "difficulty": "medium",
+    "hint": "Explain that semantic caching stores query-response pairs using vector similarity rather than exact text matching. Highlight latency reduction, cost savings, and threshold tuning.",
+    "source_url": "https://www.linkedin.com/posts/khushalkumar_machinelearning-llm-interviewprep-activity-7531688651144085504-hgnl",
+    "source_name": "LinkedIn",
+    "fresh": true
+   },
+   {
+    "id": "31bbf126ca19",
+    "text": "What are scaling laws (Chinchilla), and how do they guide model size vs training data decisions?",
+    "topic": "llms",
+    "difficulty": "medium",
+    "hint": "Reference Chinchilla scaling laws stating that model size and training tokens should scale equally. Explain optimal token-to-parameter ratios and budget allocation for compute-optimal training.",
+    "source_url": "https://github.com/amitshekhariitbhu/ai-engineering-interview-questions/blob/HEAD/README.md",
+    "source_name": "amitshekhariitbhu/ai-engineering-interview-questions",
+    "fresh": false
+   },
+   {
+    "id": "5e447841d2f0",
+    "text": "Why does doubling the context length roughly double the KV-cache memory during transformer inference?",
+    "topic": "llms",
+    "difficulty": "medium",
+    "hint": "Explain that KV-cache stores keys and values for all previous tokens across all layers and attention heads. Since sequence length scales linearly with context, memory consumption scales proportionally.",
+    "source_url": "https://www.instagram.com/reel/DgK76IfoPZ6",
+    "source_name": "instagram.com",
+    "fresh": true
+   },
+   {
+    "id": "e065d95a8171",
+    "text": "How would you improve a RAG system when the retrieved chunks are relevant but the generated answer is still incorrect?",
+    "topic": "rag_agents",
+    "difficulty": "medium",
+    "hint": "Discuss generator prompt engineering, temperature tuning, and fine-tuning the LLM to better follow retrieval context. Mention adding rerankers, context compression, or Chain-of-Thought prompting.",
+    "source_url": "https://www.linkedin.com/posts/samarasimhapeyala_ai-generativeai-agenticai-activity-7533461075229569024-VaZp",
+    "source_name": "LinkedIn",
+    "fresh": true
+   },
+   {
+    "id": "5d12ec8311a0",
+    "text": "How would you chunk and embed heterogeneous enterprise content: Slack threads, Jira tickets, Google Docs, PDFs?",
+    "topic": "rag_agents",
+    "difficulty": "medium",
+    "hint": "Emphasize source-specific parsing strategies, hierarchical chunking respecting semantic boundaries, and metadata enrichment. Discuss embedding models aligned with multi-modal or tabular content.",
+    "source_url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/HEAD/README.md",
+    "source_name": "pallavi-shekhar/ai-engineering-interview-questions-company-wise",
+    "fresh": false
+   },
+   {
+    "id": "9884c0087329",
+    "text": "What are the trade-offs of using a multi-agent architecture versus a single agent, and when is it a bad idea to use multiple agents?",
+    "topic": "rag_agents",
+    "difficulty": "hard",
+    "hint": "Compare single and multi-agent workflows across latency, token overhead, and error propagation. Warn against multi-agent setups when tasks are simple or deterministic due to coordination failure risks.",
+    "source_url": "https://www.linkedin.com/posts/naresh-edagotti-6a71a1233_ai-agents-ruined-my-interview-not-because-activity-7527550965562970113-jhKH",
+    "source_name": "LinkedIn",
+    "fresh": true
+   },
+   {
+    "id": "c2a0eb367b95",
+    "text": "What is a model registry, and why is it important?",
+    "topic": "mlops",
+    "difficulty": "easy",
+    "hint": "Define a model registry as the centralized source of truth for model artifacts, metrics, and lineage. Explain its role in reproducibility, governance, and promotion to production.",
+    "source_url": "https://github.com/amitshekhariitbhu/machine-learning-interview-questions/blob/HEAD/README.md",
+    "source_name": "amitshekhariitbhu/machine-learning-interview-questions",
+    "fresh": false
+   },
+   {
+    "id": "c78f6d69a30f",
+    "text": "How do you implement rate limiting and throttling for LLM APIs?",
+    "topic": "mlops",
+    "difficulty": "easy",
+    "hint": "Cover token-bucket algorithms, request rate limits, and concurrent request caps. Discuss handling LLM-specific costs like prompt token counts versus output generation limits.",
+    "source_url": "https://github.com/amitshekhariitbhu/ai-engineering-interview-questions/blob/HEAD/README.md",
+    "source_name": "amitshekhariitbhu/ai-engineering-interview-questions",
+    "fresh": false
+   },
+   {
+    "id": "a7a31ab19ad3",
+    "text": "Latency requirements - 200msec?",
+    "topic": "system_design",
+    "difficulty": "easy",
+    "hint": "Focus on model distillation, speculative decoding, smaller parameter footprints, and hardware acceleration. Mention streaming responses and network overhead minimization.",
+    "source_url": "https://github.com/alirezadir/machine-learning-interviews/blob/HEAD/src/MLSD/mlsd-event-recom.md",
+    "source_name": "alirezadir/machine-learning-interviews",
+    "fresh": false
+   },
+   {
+    "id": "c2341e777356",
+    "text": "Design an LLM serving platform with efficient batching and GPU utilization.",
+    "topic": "system_design",
+    "difficulty": "hard",
+    "hint": "Explain continuous batching (iteration-level scheduling) and PagedAttention to eliminate memory fragmentation. Detail how these maximize GPU compute density and throughput.",
+    "source_url": "https://www.linkedin.com/posts/lamhotsiagian_you-should-never-walk-into-an-ai-engineering-activity-7527639151643611136-Ip5v",
+    "source_name": "LinkedIn",
+    "fresh": true
+   },
+   {
+    "id": "01355fff8b99",
+    "text": "Design an LLM serving system that balances latency, cost, scalability, and safety for production traffic.",
+    "topic": "system_design",
+    "difficulty": "hard",
+    "hint": "Discuss multi-tier caching, dynamic batching, autoscaling infrastructure, and safety guardrails. Highlight trade-offs between throughput maximization and strict P99 latency SLAs.",
+    "source_url": "https://dataford.io/questions/lists/top-30-system-design-questions",
+    "source_name": "dataford.io",
+    "fresh": true
+   },
+   {
+    "id": "71182b87799c",
+    "text": "What is double descent, and how does it change the classical story about model size and overfitting?",
+    "topic": "stats_math",
+    "difficulty": "hard",
+    "hint": "Explain double descent where test error spikes at the interpolation threshold and then drops again in overparameterized regimes. Contrast this with traditional U-shaped bias-variance curves.",
+    "source_url": "https://github.com/ombharatiya/AI-Engineer-Interview-Questions/blob/HEAD/01-ml-and-dl-foundations/questions.md",
+    "source_name": "ombharatiya/AI-Engineer-Interview-Questions",
+    "fresh": false
+   },
+   {
+    "id": "4f49039e1c40",
+    "text": "Can you design and code an optimal algorithm for a problem involving graphs or dynamic programming, and clearly justify the time and space complexity tradeoffs?",
+    "topic": "coding",
+    "difficulty": "medium",
+    "hint": "State the problem constraints clearly, pick an optimal algorithmic pattern, and walk through time and space complexities. Write clean, bug-free code with edge-case handling.",
+    "source_url": "https://www.datainterview.com/blog/google-deepmind-machine-learning-engineer-interview",
+    "source_name": "datainterview.com",
+    "fresh": true
+   }
+  ],
+  "deep_dive": {
+   "id": "e065d95a8171",
+   "text": "How would you improve a RAG system when the retrieved chunks are relevant but the generated answer is still incorrect?",
+   "answer": "When retrieved chunks contain the correct information but the generated answer fails, the bottleneck is downstream in synthesis or context utilization. I would first diagnose whether the LLM is suffering from lost-in-the-middle phenomena, context overload, or instruction-following failures. Restructuring the prompt to place the most critical chunks at the very beginning or end of the context window often resolves positional bias issues.\n\nNext, I would refine the generator prompt and decoding parameters. Lowering the temperature reduces hallucination when strict adherence to context is required. I would also add explicit negative constraints instructing the model to rely solely on the provided context and to state clearly when information is missing rather than extrapolating.\n\nIf prompt engineering proves insufficient, I would implement context compression or reranking to reduce noise density in the prompt. When budget and domain specificity permit, fine-tuning an open-source LLM on domain-specific instruction-following tasks for RAG synthesis drastically improves its ability to faithfully extract answers from retrieved text without drifting."
+  },
+  "campaign_id": null
  }
 ]
