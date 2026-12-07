@@ -1377,6 +1377,6 @@
    "text": "How would you improve a RAG system when the retrieved chunks are relevant but the generated answer is still incorrect?",
    "answer": "When retrieved chunks contain the correct information but the generated answer fails, the bottleneck is downstream in synthesis or context utilization. I would first diagnose whether the LLM is suffering from lost-in-the-middle phenomena, context overload, or instruction-following failures. Restructuring the prompt to place the most critical chunks at the very beginning or end of the context window often resolves positional bias issues.\n\nNext, I would refine the generator prompt and decoding parameters. Lowering the temperature reduces hallucination when strict adherence to context is required. I would also add explicit negative constraints instructing the model to rely solely on the provided context and to state clearly when information is missing rather than extrapolating.\n\nIf prompt engineering proves insufficient, I would implement context compression or reranking to reduce noise density in the prompt. When budget and domain specificity permit, fine-tuning an open-source LLM on domain-specific instruction-following tasks for RAG synthesis drastically improves its ability to faithfully extract answers from retrieved text without drifting."
   },
-  "campaign_id": null
+  "campaign_id": 12
  }
 ]
