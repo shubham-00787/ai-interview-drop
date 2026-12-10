@@ -1551,6 +1551,6 @@
    "text": "How would you design a production RAG system?",
    "answer": "Designing a production RAG system requires balancing retrieval precision, generation quality, and system latency. I would structure the architecture into three core pillars: data ingestion, hybrid retrieval with re-ranking, and robust generation with evaluation.\n\nFor ingestion, I implement intelligent chunking respecting semantic boundaries, especially for structured data. Documents pass through embedding models optimized for the domain, and vectors are stored in a scalable vector database paired with metadata filters for access control.\n\nAt query time, I employ hybrid search combining dense vector similarity with sparse lexical matching like BM25. The top results are passed to a cross-encoder re-ranker to filter out noise, ensuring only high-relevance context reaches the LLM context window.\n\nFinally, the generator handles prompt assembly with strict guardrails against hallucinations. I incorporate caching for frequent queries, use streaming responses to maintain low time-to-first-token, and set up continuous evaluation pipelines monitoring faithfulness and relevance."
   },
-  "campaign_id": null
+  "campaign_id": 13
  }
 ]
