@@ -1378,5 +1378,179 @@
    "answer": "When retrieved chunks contain the correct information but the generated answer fails, the bottleneck is downstream in synthesis or context utilization. I would first diagnose whether the LLM is suffering from lost-in-the-middle phenomena, context overload, or instruction-following failures. Restructuring the prompt to place the most critical chunks at the very beginning or end of the context window often resolves positional bias issues.\n\nNext, I would refine the generator prompt and decoding parameters. Lowering the temperature reduces hallucination when strict adherence to context is required. I would also add explicit negative constraints instructing the model to rely solely on the provided context and to state clearly when information is missing rather than extrapolating.\n\nIf prompt engineering proves insufficient, I would implement context compression or reranking to reduce noise density in the prompt. When budget and domain specificity permit, fine-tuning an open-source LLM on domain-specific instruction-following tasks for RAG synthesis drastically improves its ability to faithfully extract answers from retrieved text without drifting."
   },
   "campaign_id": 12
+ },
+ {
+  "number": 9,
+  "date": "2026-12-10T21:46:14+00:00",
+  "title": "Hierarchical clustering, Random Forests and RAG design",
+  "subject": "#9: Hierarchical clustering, Random Forests and RAG design",
+  "topics": [
+   "coding",
+   "deep_learning",
+   "llms",
+   "ml_fundamentals",
+   "mlops",
+   "rag_agents",
+   "stats_math",
+   "system_design"
+  ],
+  "questions": [
+   {
+    "id": "54b0f08799ad",
+    "text": "Explain Hierarchical Clustering. How does it work?",
+    "topic": "ml_fundamentals",
+    "difficulty": "easy",
+    "hint": "Explain agglomerative (bottom-up) versus divisive (top-down) approaches. Mention distance metrics like Euclidean, Manhattan, and linkage criteria such as Ward's or complete linkage.",
+    "source_url": "https://github.com/amitshekhariitbhu/machine-learning-interview-questions/blob/HEAD/README.md",
+    "source_name": "amitshekhariitbhu/machine-learning-interview-questions",
+    "fresh": false
+   },
+   {
+    "id": "e3b0ee80a723",
+    "text": "How does the Random Forest algorithm work? How does it improve over Decision Trees? How does it reduce variance?",
+    "topic": "ml_fundamentals",
+    "difficulty": "medium",
+    "hint": "Cover bagging and feature randomness (subspace sampling). Explain how averaging uncorrelated trees reduces variance without increasing bias, preventing overfitting typical of deep single trees.",
+    "source_url": "https://github.com/amitshekhariitbhu/machine-learning-interview-questions/blob/HEAD/README.md",
+    "source_name": "amitshekhariitbhu/machine-learning-interview-questions",
+    "fresh": true
+   },
+   {
+    "id": "933c19b1a6ae",
+    "text": "Qwen2.5-VL uses a native dynamic-resolution ViT with window attention and multimodal RoPE. Why native resolution instead of fixed tiling, and what does MRoPE encode?",
+    "topic": "deep_learning",
+    "difficulty": "hard",
+    "hint": "Native resolution preserves aspect ratios and avoids information loss from cropping or padding. Multimodal RoPE extends positional encodings across temporal, spatial width, and spatial height dimensions.",
+    "source_url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/HEAD/README.md",
+    "source_name": "pallavi-shekhar/ai-engineering-interview-questions-company-wise",
+    "fresh": false
+   },
+   {
+    "id": "ebd3ac709d9b",
+    "text": "What is KV cache, and how do you manage memory for it?",
+    "topic": "llms",
+    "difficulty": "medium",
+    "hint": "Define KV cache as storing past key and value states to avoid recomputing attention. Discuss memory management techniques likePagedAttention, quantization, and sliding window policies.",
+    "source_url": "https://github.com/amitshekhariitbhu/ai-engineering-interview-questions/blob/HEAD/README.md",
+    "source_name": "amitshekhariitbhu/ai-engineering-interview-questions",
+    "fresh": true
+   },
+   {
+    "id": "59342b6e8ec0",
+    "text": "Why did transformers displace RNNs for language modelling, and what exactly does the KV cache buy you at inference time?",
+    "topic": "llms",
+    "difficulty": "medium",
+    "hint": "Transformers enable parallel training across sequences and scale better with attention mechanisms. The KV cache prevents redundant recomputation of past token keys and values during autoregressive generation.",
+    "source_url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/HEAD/README.md",
+    "source_name": "pallavi-shekhar/ai-engineering-interview-questions-company-wise",
+    "fresh": false
+   },
+   {
+    "id": "fb18c3a1f5ed",
+    "text": "What chunking strategy would you use for technical documentation containing code blocks and tables?",
+    "topic": "rag_agents",
+    "difficulty": "medium",
+    "hint": "Use structural parsing to keep code blocks and tables intact rather than splitting them mid-content. Apply semantic chunking with overlap, preserving header context alongside the parsed elements.",
+    "source_url": "https://x.com/amitiitbhu/status/2129205931443667227",
+    "source_name": "X",
+    "fresh": true
+   },
+   {
+    "id": "bbdb52601931",
+    "text": "What is model versioning, and how do you handle model rollbacks?",
+    "topic": "mlops",
+    "difficulty": "easy",
+    "hint": "Model versioning tracks weights, code, datasets, and hyperparameters using registries like MLflow. Rollbacks involve canary deployments, automated health checks, and instant traffic shifting to stable versions.",
+    "source_url": "https://github.com/amitshekhariitbhu/ai-engineering-interview-questions/blob/HEAD/README.md",
+    "source_name": "amitshekhariitbhu/ai-engineering-interview-questions",
+    "fresh": true
+   },
+   {
+    "id": "fdc0d8e7c79b",
+    "text": "What is a feature store, and why is it important?",
+    "topic": "mlops",
+    "difficulty": "easy",
+    "hint": "A feature store centralizes feature definitions, storage, and serving for training and inference. It prevents training-serving skew, reduces duplicate feature engineering, and provides point-in-time correctness.",
+    "source_url": "https://github.com/amitshekhariitbhu/machine-learning-interview-questions/blob/HEAD/README.md",
+    "source_name": "amitshekhariitbhu/machine-learning-interview-questions",
+    "fresh": false
+   },
+   {
+    "id": "50d61e1cd4a5",
+    "text": "What is KV cache, and how does it speed up inference?",
+    "topic": "mlops",
+    "difficulty": "medium",
+    "hint": "Explain that the KV cache stores previously computed keys and values to prevent redundant matrix multiplications. This reduces autoregressive generation time complexity from quadratic to linear per token.",
+    "source_url": "https://github.com/amitshekhariitbhu/ai-engineering-interview-questions/blob/HEAD/README.md",
+    "source_name": "amitshekhariitbhu/ai-engineering-interview-questions",
+    "fresh": true
+   },
+   {
+    "id": "ceef09e27ca9",
+    "text": "How would you build an LLM-powered enterprise search system?",
+    "topic": "system_design",
+    "difficulty": "medium",
+    "hint": "Cover document ingestion pipelines, hybrid retrieval, re-ranking, and strict access controls. Emphasize evaluation frameworks like RAGAS and latency optimization via caching and async processing.",
+    "source_url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/HEAD/README.md",
+    "source_name": "pallavi-shekhar/ai-engineering-interview-questions-company-wise",
+    "fresh": true
+   },
+   {
+    "id": "67d504d085f0",
+    "text": "How would you design a production RAG system?",
+    "topic": "system_design",
+    "difficulty": "hard",
+    "hint": "Focus on data ingestion, hybrid search, cross-encoder re-ranking, and generation. Mention evaluation metrics, latency reduction via caching, and handling out-of-domain queries securely.",
+    "source_url": "https://www.facebook.com/adomicarts/posts/the-hardest-part-of-an-aiml-interview-is-the-follow-up-questions-a-real-intervie/1124927117023825",
+    "source_name": "facebook.com",
+    "fresh": true
+   },
+   {
+    "id": "f08942c618fb",
+    "text": "Design a RAG-based chatbot system at scale.",
+    "topic": "system_design",
+    "difficulty": "hard",
+    "hint": "Discuss distributed vector databases, asynchronous ingestion queues, and low-latency serving. Highlight caching layers, load balancing, and continuous evaluation loops for retrieval quality.",
+    "source_url": "https://darkinterview.com/collections/openai",
+    "source_name": "darkinterview.com",
+    "fresh": true
+   },
+   {
+    "id": "19f39176d656",
+    "text": "So \"which loss?\" is really \"which conditional distribution do I believe generated the targets?",
+    "topic": "stats_math",
+    "difficulty": "hard",
+    "hint": "Frame loss selection as maximum likelihood estimation over the assumed data generation process. For instance, MSE assumes Gaussian noise, whereas cross-entropy assumes a categorical distribution.",
+    "source_url": "https://github.com/ombharatiya/AI-Engineer-Interview-Questions/blob/HEAD/01-ml-and-dl-foundations/questions.md",
+    "source_name": "ombharatiya/AI-Engineer-Interview-Questions",
+    "fresh": false
+   },
+   {
+    "id": "19d06fc3bbdc",
+    "text": "How do you perform Top-K retrieval without sorting all items?",
+    "topic": "coding",
+    "difficulty": "medium",
+    "hint": "Use approximate nearest neighbor algorithms like HNSW or inverted file indexes with product quantization. Alternatively, employ quickselect algorithms for partial sorting when exact retrieval is required.",
+    "source_url": "https://www.linkedin.com/posts/aman-chauhan71_5-dsa-interview-questions-every-ai-engineer-activity-7530980150772080640-zfnT",
+    "source_name": "LinkedIn",
+    "fresh": true
+   },
+   {
+    "id": "a3ca3ff0ef2c",
+    "text": "You're handed a small unfamiliar agent codebase. Users report it sometimes confirms an order that was never actually placed. How do you debug it?",
+    "topic": "coding",
+    "difficulty": "medium",
+    "hint": "Inspect the agent execution trace to identify prompt injections, tool misuse, or hallucinated confirmations. Add strict state validation checks before executing critical actions like order placement.",
+    "source_url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/HEAD/README.md",
+    "source_name": "pallavi-shekhar/ai-engineering-interview-questions-company-wise",
+    "fresh": false
+   }
+  ],
+  "deep_dive": {
+   "id": "67d504d085f0",
+   "text": "How would you design a production RAG system?",
+   "answer": "Designing a production RAG system requires balancing retrieval precision, generation quality, and system latency. I would structure the architecture into three core pillars: data ingestion, hybrid retrieval with re-ranking, and robust generation with evaluation.\n\nFor ingestion, I implement intelligent chunking respecting semantic boundaries, especially for structured data. Documents pass through embedding models optimized for the domain, and vectors are stored in a scalable vector database paired with metadata filters for access control.\n\nAt query time, I employ hybrid search combining dense vector similarity with sparse lexical matching like BM25. The top results are passed to a cross-encoder re-ranker to filter out noise, ensuring only high-relevance context reaches the LLM context window.\n\nFinally, the generator handles prompt assembly with strict guardrails against hallucinations. I incorporate caching for frequent queries, use streaming responses to maintain low time-to-first-token, and set up continuous evaluation pipelines monitoring faithfulness and relevance."
+  },
+  "campaign_id": null
  }
 ]
