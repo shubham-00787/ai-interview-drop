@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#10: Fraud detection, learning rates, prompt injection and pass@k metrics · The AI/ML Interview Drop</title>
+<meta name="description" content="15 AI/ML engineer interview questions, twice a week. Collected from what practitioners are asking right now.">
+<meta property="og:title" content="#10: Fraud detection, learning rates, prompt injection and pass@k metrics · The AI/ML Interview Drop">
+<meta property="og:description" content="15 AI/ML engineer interview questions, twice a week. Collected from what practitioners are asking right now.">
+<meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151412" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c2410c'/%3E%3Ctext x='16' y='23' font-family='Georgia' font-size='20' font-weight='700' fill='white' text-anchor='middle'%3E%3F%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../index.html" aria-label="The AI/ML Interview Drop home">
+      <span class="mark" aria-hidden="true">?</span>
+      <span class="brand-name">The AI/ML Interview Drop</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="../start.html">Start here</a>
+      <a href="../archive.html">Archive</a>
+      <a class="btn btn-small" href="#subscribe">Subscribe</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap">
+  <p class="crumbs"><a href="../archive.html">← All issues</a></p>
+  <article class="issue"><header class="issue-head">
+  <p class="kicker">Issue #10 · Dec 15, 2026 · 15 questions</p>
+  <h1 class="issue-title">Fraud detection, learning rates, prompt injection and pass@k metrics</h1>
+  <p class="lede">Answer each one out loud before opening the hint. Anything you can't explain clearly in two minutes goes on your study list.</p>
+  <p class="issue-actions"><a class="btn btn-ghost btn-small" href="../pdf/issue-10.pdf" download>
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>
+    Download PDF with hints</a></p>
+  <nav class="jump" aria-label="Topics in this issue">
+<a href="#t-10-ml_fundamentals">ML Fundamentals <span>1</span></a><a href="#t-10-deep_learning">Deep Learning <span>2</span></a><a href="#t-10-llms">LLMs &amp; Transformers <span>1</span></a><a href="#t-10-rag_agents">RAG &amp; Agents <span>3</span></a><a href="#t-10-mlops">MLOps &amp; Production <span>3</span></a><a href="#t-10-system_design">ML / AI System Design <span>2</span></a><a href="#t-10-stats_math">Stats &amp; Math <span>1</span></a><a href="#t-10-coding">Coding &amp; Implementation <span>2</span></a>  </nav>
+</header>
+
+<div class="progress" data-total="15" aria-live="polite">
+  <div class="progress-bar"><span style="width:0%"></span></div>
+  <p><strong class="progress-n">0</strong> of 15 you can answer</p>
+</div>
+
+<section class="deep" aria-labelledby="deep-10">
+  <p class="kicker">Deep dive</p>
+  <h2 id="deep-10">Design a real-time fraud detection system that scores transactions in under 100 ms.</h2>
+  <details class="deep-answer"><summary>Try it first, then read a model answer</summary>
+<p>To design a real-time fraud detection system under a 100 ms latency budget, we must decouple ingestion, feature enrichment, and model inference while keeping critical paths lean. The architecture uses an asynchronous API gateway that routes incoming transaction payloads to a high-throughput stream processing layer.</p><p>Feature retrieval is the primary latency bottleneck. We avoid heavy database queries by utilizing a distributed in-memory feature store like Redis or Feast to fetch pre-computed aggregations and user velocity features in under 10 ms.</p><p>For inference, we deploy a lightweight, highly optimized model—such as a distilled tree ensemble using Treelite or a quantized linear/shallow neural network—served via a high-performance C++ backend like Triton Inference Server to ensure scoring completes within 15 ms.</p><p>The orchestration service coordinates parallel feature lookups, serializes inputs, runs the model, and applies deterministic business logic rules. The entire pipeline, including network hops, must be budgeted strictly: 15 ms for ingress/egress, 20 ms for feature retrieval, 15 ms for model inference, leaving a 50 ms safety buffer for tail latencies.</p><p>To handle system failures or latency spikes exceeding 100 ms, we implement a circuit breaker pattern with a fast-path fallback rule engine. This ensures transactions are never dropped due to timeouts, preserving availability while gracefully degrading to simpler heuristic checks.</p>  </details>
+</section>
+
+<section class="topic" id="t-10-ml_fundamentals">
+  <h2 class="topic-h">ML Fundamentals</h2>
+  <ol class="qs">
+<li class="q" id="q-217991e95a3f" data-qid="217991e95a3f">
+  <span class="q-num" aria-hidden="true">01</span>
+  <div class="q-body">
+    <p class="q-text">Your predictive model creates a feedback loop of biased outcomes. How do you break it?</p>
+    <div class="q-meta">
+      <span class="diff diff-hard"><span class="dot" aria-hidden="true"></span>Hard</span>
+      <a class="src" href="https://github.com/amitshekhariitbhu/ai-engineering-interview-questions/blob/HEAD/README.md" rel="noopener" target="_blank">via GitHub · ai engineering interview questions</a>
+    </div>
+    <div class="q-actions">
+      <details class="hint"><summary><span class="closed-label">Show hint</span><span class="open-label">Hide hint</span></summary><p><strong>A strong answer covers:</strong> Mention retraining on randomized exploration data, debiasing training labels, and implementing continuous monitoring of demographic parity or equalized odds metrics.</p></details>
+      <label class="know"><input type="checkbox" data-know="217991e95a3f"> <span>I can answer this</span></label>
+    </div>
+  </div>
+</li>
+  </ol>
+</section>
+<section class="topic" id="t-10-deep_learning">
+  <h2 class="topic-h">Deep Learning</h2>
+  <ol class="qs">
+<li class="q" id="q-621ad09ed7c9" data-qid="621ad09ed7c9">
+  <span class="q-num" aria-hidden="true">02</span>
+  <div class="q-body">
+    <p class="q-text">Why are Sigmoid and Tanh not preferred in the hidden layers of a neural network?</p>
+    <div class="q-meta">
+      <span class="diff diff-medium"><span class="dot" aria-hidden="true"></span>Medium</span>
+      <a class="src" href="https://github.com/amitshekhariitbhu/machine-learning-interview-questions/blob/HEAD/README.md" rel="noopener" target="_blank">via GitHub · machine learning interview questions</a>
+    </div>
+    <div class="q-actions">
+      <details class="hint"><summary><span class="closed-label">Show hint</span><span class="open-label">Hide hint</span></summary><p><strong>A strong answer covers:</strong> Explain the vanishing gradient problem caused by their saturating derivatives and how ReLU variants avoid this in deep networks.</p></details>
+      <label class="know"><input type="checkbox" data-know="621ad09ed7c9"> <span>I can answer this</span></label>
+    </div>
+  </div>
+</li>
+<li class="q" id="q-227537dea57c" data-qid="227537dea57c">
+  <span class="q-num" aria-hidden="true">03</span>
+  <div class="q-body">
+    <p class="q-text">Do we want to have a constant learning rate or we better change it throughout training?</p>
+    <div class="q-meta">
+      <span class="diff diff-medium"><span class="dot" aria-hidden="true"></span>Medium</span>
+      <a class="src" href="https://github.com/alexeygrigorev/data-science-interviews/blob/HEAD/theory.md" rel="noopener" target="_blank">via GitHub · data science interviews</a>
+    </div>
+    <div class="q-actions">
+      <details class="hint"><summary><span class="closed-label">Show hint</span><span class="open-label">Hide hint</span></summary><p><strong>A strong answer covers:</strong> Discuss learning rate schedules like cosine decay or warm restarts, explaining how they help convergence and escape local minima compared to a constant rate.</p></details>
+      <label class="know"><input type="checkbox" data-know="227537dea57c"> <span>I can answer this</span></label>
+    </div>
+  </div>
+</li>
+  </ol>
+</section>
+<section class="topic" id="t-10-llms">
+  <h2 class="topic-h">LLMs &amp; Transformers</h2>
+  <ol class="qs">
+<li class="q" id="q-d861148bf205" data-qid="d861148bf205">
+  <span class="q-num" aria-hidden="true">04</span>
+  <div class="q-body">
+    <p class="q-text">What is prompt injection, and how is it different from a jailbreak?</p>
+    <div class="q-meta">
+      <span class="diff diff-easy"><span class="dot" aria-hidden="true"></span>Easy</span>
+      <a class="src" href="https://github.com/ombharatiya/AI-Engineer-Interview-Questions/blob/HEAD/09-safety-security-and-responsible-ai/questions.md" rel="noopener" target="_blank">via GitHub · AI Engineer Interview Questions</a>
+    </div>
+    <div class="q-actions">
+      <details class="hint"><summary><span class="closed-label">Show hint</span><span class="open-label">Hide hint</span></summary><p><strong>A strong answer covers:</strong> Define prompt injection as untrusted input overriding developer instructions, whereas jailbreaks bypass safety guardrails to generate prohibited content.</p></details>
+      <label class="know"><input type="checkbox" data-know="d861148bf205"> <span>I can answer this</span></label>
+    </div>
+  </div>
+</li>
+  </ol>
+</section>
+<section class="topic" id="t-10-rag_agents">
+  <h2 class="topic-h">RAG &amp; Agents</h2>
+  <ol class="qs">
+<li class="q" id="q-6a2f8cfe5ed1" data-qid="6a2f8cfe5ed1">
+  <span class="q-num" aria-hidden="true">05</span>
+  <div class="q-body">
+    <p class="q-text">What is tool-call hallucination, and how do you defend against it?</p>
+    <div class="q-meta">
+      <span class="diff diff-medium"><span class="dot" aria-hidden="true"></span>Medium</span>
+      <a class="src" href="https://github.com/ombharatiya/AI-Engineer-Interview-Questions/blob/HEAD/06-agents-and-tool-use/questions.md" rel="noopener" target="_blank">via GitHub · AI Engineer Interview Questions</a>
+    </div>
+    <div class="q-actions">
+      <details class="hint"><summary><span class="closed-label">Show hint</span><span class="open-label">Hide hint</span></summary><p><strong>A strong answer covers:</strong> Describe hallucination as invalid tool selection or arguments, and defend against it using strict JSON schemas, constrained decoding, and robust validation.</p></details>
+      <label class="know"><input type="checkbox" data-know="6a2f8cfe5ed1"> <span>I can answer this</span></label>
+    </div>
+  </div>
+</li>
+<li class="q" id="q-9641bd84c9eb" data-qid="9641bd84c9eb">
+  <span class="q-num" aria-hidden="true">06</span>
+  <div class="q-body">
+    <p class="q-text">Explain Self-RAG. How does the model decide when to retrieve?</p>
+    <div class="q-meta">
+      <span class="diff diff-hard"><span class="dot" aria-hidden="true"></span>Hard</span>
+<span class="fresh">Asked this week</span>      <a class="src" href="https://github.com/amitshekhariitbhu/ai-engineering-interview-questions/blob/HEAD/README.md" rel="noopener" target="_blank">via GitHub · ai engineering interview questions</a>
+    </div>
+    <div class="q-actions">
+      <details class="hint"><summary><span class="closed-label">Show hint</span><span class="open-label">Hide hint</span></summary><p><strong>A strong answer covers:</strong> Explain that Self-RAG trains critic tokens to dynamically evaluate retrieval necessity and passage relevance on the fly during generation.</p></details>
+      <label class="know"><input type="checkbox" data-know="9641bd84c9eb"> <span>I can answer this</span></label>
+    </div>
+  </div>
+</li>
+<li class="q" id="q-8c0494437c1b" data-qid="8c0494437c1b">
+  <span class="q-num" aria-hidden="true">07</span>
+  <div class="q-body">
+    <p class="q-text">Long context windows keep getting cheaper. When should you use retrieval (RAG) vs putting everything in the context window?</p>
+    <div class="q-meta">
+      <span class="diff diff-hard"><span class="dot" aria-hidden="true"></span>Hard</span>
+<span class="fresh">Asked this week</span>      <a class="src" href="https://github.com/amitshekhariitbhu/ai-engineering-interview-questions/blob/HEAD/README.md" rel="noopener" target="_blank">via GitHub · ai engineering interview questions</a>
+    </div>
+    <div class="q-actions">
+      <details class="hint"><summary><span class="closed-label">Show hint</span><span class="open-label">Hide hint</span></summary><p><strong>A strong answer covers:</strong> Compare cost, latency, needle-in-a-haystack retrieval degradation, and data freshness requirements between long-context windows and traditional RAG.</p></details>
+      <label class="know"><input type="checkbox" data-know="8c0494437c1b"> <span>I can answer this</span></label>
+    </div>
+  </div>
+</li>
+  </ol>
+</section>
+<section class="topic" id="t-10-mlops">
+  <h2 class="topic-h">MLOps &amp; Production</h2>
+  <ol class="qs">
+<li class="q" id="q-655819fb68e4" data-qid="655819fb68e4">
+  <span class="q-num" aria-hidden="true">08</span>
+  <div class="q-body">
+    <p class="q-text">What is model drift, and how do you handle it?</p>
+    <div class="q-meta">
+      <span class="diff diff-medium"><span class="dot" aria-hidden="true"></span>Medium</span>
+<span class="fresh">Asked this week</span>      <a class="src" href="https://github.com/amitshekhariitbhu/machine-learning-interview-questions/blob/HEAD/README.md" rel="noopener" target="_blank">via GitHub · machine learning interview questions</a>
+    </div>
+    <div class="q-actions">
+      <details class="hint"><summary><span class="closed-label">Show hint</span><span class="open-label">Hide hint</span></summary><p><strong>A strong answer covers:</strong> Distinguish between concept and data drift, and outline strategies like automated monitoring pipelines, periodic retraining, and online learning.</p></details>
+      <label class="know"><input type="checkbox" data-know="655819fb68e4"> <span>I can answer this</span></label>
+    </div>
+  </div>
+</li>
+<li class="q" id="q-12754c7d48c3" data-qid="12754c7d48c3">
+  <span class="q-num" aria-hidden="true">09</span>
+  <div class="q-body">
+    <p class="q-text">What is training-serving skew? How do you detect it and how do you design it out?</p>
+    <div class="q-meta">
+      <span class="diff diff-medium"><span class="dot" aria-hidden="true"></span>Medium</span>
+<span class="fresh">Asked this week</span>      <a class="src" href="https://github.com/ombharatiya/AI-Engineer-Interview-Questions/blob/HEAD/01-ml-and-dl-foundations/questions.md" rel="noopener" target="_blank">via GitHub · AI Engineer Interview Questions</a>
+    </div>
+    <div class="q-actions">
+      <details class="hint"><summary><span class="closed-label">Show hint</span><span class="open-label">Hide hint</span></summary><p><strong>A strong answer covers:</strong> Define skew as feature or distribution mismatch between training and inference, detect via statistical tests, and fix by sharing feature engineering code.</p></details>
+      <label class="know"><input type="checkbox" data-know="12754c7d48c3"> <span>I can answer this</span></label>
+    </div>
+  </div>
+</li>
+<li class="q" id="q-2316ac604fd2" data-qid="2316ac604fd2">
+  <span class="q-num" aria-hidden="true">10</span>
+  <div class="q-body">
+    <p class="q-text">What is model quantization and what is the difference between post-training quantization and quantization-aware training?</p>
+    <div class="q-meta">
+      <span class="diff diff-medium"><span class="dot" aria-hidden="true"></span>Medium</span>
+<span class="fresh">Asked this week</span>      <a class="src" href="https://www.tryexponent.com/experiences/motorola-machine-learning-engineer-intern-interview-39ea45" rel="noopener" target="_blank">via tryexponent.com</a>
+    </div>
+    <div class="q-actions">
+      <details class="hint"><summary><span class="closed-label">Show hint</span><span class="open-label">Hide hint</span></summary><p><strong>A strong answer covers:</strong> Define quantization as precision reduction, contrasting PTQ&#39;s speed and deployment ease with QAT&#39;s superior accuracy preservation via simulated quantization during training.</p></details>
+      <label class="know"><input type="checkbox" data-know="2316ac604fd2"> <span>I can answer this</span></label>
+    </div>
+  </div>
+</li>
+  </ol>
+</section>
+<section class="topic" id="t-10-system_design">
+  <h2 class="topic-h">ML / AI System Design</h2>
+  <ol class="qs">
+<li class="q" id="q-b1b0d5daedf5" data-qid="b1b0d5daedf5">
+  <span class="q-num" aria-hidden="true">11</span>
+  <div class="q-body">
+    <p class="q-text">Design a real-time fraud detection system that scores transactions in under 100 ms.</p>
+    <div class="q-meta">
+      <span class="diff diff-hard"><span class="dot" aria-hidden="true"></span>Hard</span>
+<span class="fresh">Asked this week</span>      <a class="src" href="https://www.linkedin.com/posts/simran-anand-157a821a5_aisystemdesign-machinelearning-techinterviews-activity-7529178807690395650-_XbS" rel="noopener" target="_blank">via LinkedIn</a>
+    </div>
+    <div class="q-actions">
+      <details class="hint"><summary><span class="closed-label">Show hint</span><span class="open-label">Hide hint</span></summary><p><strong>A strong answer covers:</strong> Outline a low-latency architecture featuring a streaming feature store, lightweight model serving, async feature lookup, and strict fallback mechanisms.</p></details>
+      <label class="know"><input type="checkbox" data-know="b1b0d5daedf5"> <span>I can answer this</span></label>
+    </div>
+  </div>
+</li>
+<li class="q" id="q-85f3ff914f8b" data-qid="85f3ff914f8b">
+  <span class="q-num" aria-hidden="true">12</span>
+  <div class="q-body">
+    <p class="q-text">How would you design ChatGPT, including load balancing, API gateways, tokenization, GPU batching, streaming, and safety mechanisms?</p>
+    <div class="q-meta">
+      <span class="diff diff-hard"><span class="dot" aria-hidden="true"></span>Hard</span>
+<span class="fresh">Asked this week</span>      <a class="src" href="https://www.facebook.com/groups/2182586191878506/posts/4150136155123490" rel="noopener" target="_blank">via facebook.com</a>
+    </div>
+    <div class="q-actions">
+      <details class="hint"><summary><span class="closed-label">Show hint</span><span class="open-label">Hide hint</span></summary><p><strong>A strong answer covers:</strong> Cover request routing, token bucket rate limiting, continuous batching engines like vLLM, SSE streaming, and async moderation classifiers.</p></details>
+      <label class="know"><input type="checkbox" data-know="85f3ff914f8b"> <span>I can answer this</span></label>
+    </div>
+  </div>
+</li>
+  </ol>
+</section>
+<section class="topic" id="t-10-stats_math">
+  <h2 class="topic-h">Stats &amp; Math</h2>
+  <ol class="qs">
+<li class="q" id="q-72c06cf8dbce" data-qid="72c06cf8dbce">
+  <span class="q-num" aria-hidden="true">13</span>
+  <div class="q-body">
+    <p class="q-text">Define pass@k. Why is the naive way of computing it problematic, and what&#39;s the fix?</p>
+    <div class="q-meta">
+      <span class="diff diff-medium"><span class="dot" aria-hidden="true"></span>Medium</span>
+      <a class="src" href="https://github.com/ombharatiya/AI-Engineer-Interview-Questions/blob/HEAD/07-evaluation-and-observability/questions.md" rel="noopener" target="_blank">via GitHub · AI Engineer Interview Questions</a>
+    </div>
+    <div class="q-actions">
+      <details class="hint"><summary><span class="closed-label">Show hint</span><span class="open-label">Hide hint</span></summary><p><strong>A strong answer covers:</strong> Explain pass@k measures functional correctness probability over k samples, note naive factorial overflow issues, and provide the unbiased combinatorial estimator formula.</p></details>
+      <label class="know"><input type="checkbox" data-know="72c06cf8dbce"> <span>I can answer this</span></label>
+    </div>
+  </div>
+</li>
+  </ol>
+</section>
+<section class="topic" id="t-10-coding">
+  <h2 class="topic-h">Coding &amp; Implementation</h2>
+  <ol class="qs">
+<li class="q" id="q-c7ff44617f1f" data-qid="c7ff44617f1f">
+  <span class="q-num" aria-hidden="true">14</span>
+  <div class="q-body">
+    <p class="q-text">Write Python code to find the second-largest element in a list and explain its time and space complexity.</p>
+    <div class="q-meta">
+      <span class="diff diff-easy"><span class="dot" aria-hidden="true"></span>Easy</span>
+<span class="fresh">Asked this week</span>      <a class="src" href="https://www.linkedin.com/posts/akhila-g_interview-questions-ai-engineer-wipro-activity-7529729056309714944-LeSn" rel="noopener" target="_blank">via LinkedIn</a>
+    </div>
+    <div class="q-actions">
+      <details class="hint"><summary><span class="closed-label">Show hint</span><span class="open-label">Hide hint</span></summary><p><strong>A strong answer covers:</strong> Provide a single-pass linear scan implementation tracking the top two elements, noting O(N) time and O(1) space complexities.</p></details>
+      <label class="know"><input type="checkbox" data-know="c7ff44617f1f"> <span>I can answer this</span></label>
+    </div>
+  </div>
+</li>
+<li class="q" id="q-aabe646b6166" data-qid="aabe646b6166">
+  <span class="q-num" aria-hidden="true">15</span>
+  <div class="q-body">
+    <p class="q-text">What is the time complexity of dictionary lookups in Python?</p>
+    <div class="q-meta">
+      <span class="diff diff-easy"><span class="dot" aria-hidden="true"></span>Easy</span>
+<span class="fresh">Asked this week</span>      <a class="src" href="https://www.linkedin.com/posts/samarasimhapeyala_machinelearning-mlengineer-aiengineering-activity-7527321248821895168-DdoH" rel="noopener" target="_blank">via LinkedIn</a>
+    </div>
+    <div class="q-actions">
+      <details class="hint"><summary><span class="closed-label">Show hint</span><span class="open-label">Hide hint</span></summary><p><strong>A strong answer covers:</strong> State that dictionary lookups have O(1) average time complexity due to hash tables, but can degrade to O(N) in worst-case collision scenarios.</p></details>
+      <label class="know"><input type="checkbox" data-know="aabe646b6166"> <span>I can answer this</span></label>
+    </div>
+  </div>
+</li>
+  </ol>
+</section>
+</article>
+  <section class="sub-card" id="subscribe" aria-labelledby="sub-h-issue">
+  <div>
+    <h2 id="sub-h-issue">Get the next issue by email</h2>
+    <p class="muted">15 new questions every Monday and Thursday. Free.</p>
+  </div>
+  <form method="post" action="https://e5298aa8.sibforms.com/serve/MUIFAF0DR-HmQNP0c18nXDflDdPlE2h8rOAduswe7yd6AswLJtIeSpS-MauCWb3S0YVXYV9jI9Gukg7EWo8Ju4ciu3JrHc4v8_c3qO2qT9diUQw2mxArp2nuclPHGQoD-t0diT06drFkU3jRjgDJUbgLj6iH5fAWMwZCu4xsWy9APIqZoYDCCS-_0cdUTYqzws6zIVqDhOnytJum-g==" class="sub-form" data-sub>
+  <label class="sr" for="email-issue">Email address</label>
+  <input id="email-issue" type="email" name="EMAIL" placeholder="you@example.com" required autocomplete="email">
+  <input type="text" name="email_address_check" value="" class="sr" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <input type="hidden" name="locale" value="en">
+  <button class="btn" type="submit">Subscribe</button>
+</form>
+<p class="fine" data-sub-msg>Free · Mondays &amp; Thursdays · Unsubscribe in one click</p>
+
+</section>
+
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div>
+      <p class="foot-brand"><span class="mark mark-sm" aria-hidden="true">?</span> The AI/ML Interview Drop</p>
+      <p class="muted">Questions are collected from public posts on X, LinkedIn, Reddit, Hacker News and the web, plus openly licensed question banks. They're deduplicated, tagged and balanced automatically, and each one links to its source.</p>
+    </div>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="../start.html">Start here</a>
+      <a href="../archive.html">All issues</a>
+      <a href="https://github.com/shubham-00787/ai-interview-drop">Source code</a>
+    </nav>
+  </div>
+</footer>
+<script>
+document.querySelectorAll("form[data-sub]").forEach(function (f) {
+  f.addEventListener("submit", function (e) {
+    if (!window.fetch || !window.FormData) return;           // old browsers: normal form post
+    e.preventDefault();
+    var btn = f.querySelector("button"), msg = f.parentElement.querySelector("[data-sub-msg]");
+    btn.disabled = true; btn.textContent = "Subscribing…";
+    fetch(f.action, { method: "POST", body: new FormData(f), mode: "no-cors" })
+      .then(function () {
+        f.classList.add("sub-done");
+        f.innerHTML = '<p class="sub-ok" role="status">You\u2019re in! The next issue arrives Monday or Thursday.</p>';
+        if (msg) msg.textContent = "Tip: if it lands in spam, mark it \u201cNot spam\u201d so future issues reach your inbox.";
+      })
+      .catch(function () { f.submit(); });                    // network trouble: fall back to normal post
+  });
+});
+</script>
+<script>
+(function () {
+  var store = {
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { v ? localStorage.setItem(k, "1") : localStorage.removeItem(k); } catch (e) {} }
+  };
+  function refresh() {
+    document.querySelectorAll(".progress").forEach(function (p) {
+      var scope = p.parentElement, boxes = scope.querySelectorAll("[data-know]");
+      var n = 0; boxes.forEach(function (b) { if (b.checked) n++; });
+      var total = boxes.length || +p.dataset.total;
+      p.querySelector(".progress-n").textContent = n;
+      p.querySelector(".progress-bar span").style.width = (total ? (100 * n / total) : 0) + "%";
+      p.classList.toggle("done", total > 0 && n === total);
+    });
+  }
+  document.querySelectorAll("[data-know]").forEach(function (b) {
+    var key = "iqg-know-" + b.dataset.know;
+    b.checked = store.get(key) === "1";
+    b.closest(".q").classList.toggle("known", b.checked);
+    b.addEventListener("change", function () {
+      store.set(key, b.checked);
+      b.closest(".q").classList.toggle("known", b.checked);
+      refresh();
+    });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
