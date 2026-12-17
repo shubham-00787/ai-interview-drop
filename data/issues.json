@@ -1899,6 +1899,6 @@
    "text": "When building a RAG system, how do you determine the optimal chunk size and what are the trade-offs involved?",
    "answer": "Determining the optimal chunk size in a RAG system requires balancing the granularity of information needed by the embedding model against the broader context required by the LLM generation step.\n\nSmaller chunks preserve precise semantic details and prevent the embedding vector from diluting specific keywords, which improves retrieval precision. However, they may strip out essential surrounding context needed for accurate generation.\n\nLarger chunks provide richer contextual windows for the LLM but degrade retrieval accuracy because the embedding vector averages out distinct topics, reducing the semantic signal-to-noise ratio.\n\nTo find the sweet spot, I evaluate chunk sizes empirically using retrieval metrics like Hit Rate and Mean Reciprocal Rank alongside end-to-end generation benchmarks such as Ragas or TruLens. I also factor in embedding model token limits and downstream LLM context window costs.\n\nIn practice, advanced strategies like hierarchical chunking or parent-document retrieval offer a pragmatic compromise by searching over small chunks to maximize retrieval precision while feeding larger parent contexts to the LLM."
   },
-  "campaign_id": null
+  "campaign_id": 15
  }
 ]
