@@ -1900,5 +1900,179 @@
    "answer": "Determining the optimal chunk size in a RAG system requires balancing the granularity of information needed by the embedding model against the broader context required by the LLM generation step.\n\nSmaller chunks preserve precise semantic details and prevent the embedding vector from diluting specific keywords, which improves retrieval precision. However, they may strip out essential surrounding context needed for accurate generation.\n\nLarger chunks provide richer contextual windows for the LLM but degrade retrieval accuracy because the embedding vector averages out distinct topics, reducing the semantic signal-to-noise ratio.\n\nTo find the sweet spot, I evaluate chunk sizes empirically using retrieval metrics like Hit Rate and Mean Reciprocal Rank alongside end-to-end generation benchmarks such as Ragas or TruLens. I also factor in embedding model token limits and downstream LLM context window costs.\n\nIn practice, advanced strategies like hierarchical chunking or parent-document retrieval offer a pragmatic compromise by searching over small chunks to maximize retrieval precision while feeding larger parent contexts to the LLM."
   },
   "campaign_id": 15
+ },
+ {
+  "number": 12,
+  "date": "2026-12-21T13:58:11+00:00",
+  "title": "Hybrid search, context windows and embedding dimensions",
+  "subject": "#12: Hybrid search, context windows and embedding dimensions",
+  "topics": [
+   "coding",
+   "deep_learning",
+   "llms",
+   "ml_fundamentals",
+   "mlops",
+   "rag_agents",
+   "stats_math",
+   "system_design"
+  ],
+  "questions": [
+   {
+    "id": "80edc46e1cd3",
+    "text": "What is collaborative filtering?",
+    "topic": "ml_fundamentals",
+    "difficulty": "easy",
+    "hint": "Collaborative filtering predicts user preferences based on past behavior of similar users or items. Mention user-item interaction matrices, matrix factorization, and the cold-start problem.",
+    "source_url": "https://github.com/alexeygrigorev/data-science-interviews/blob/HEAD/theory.md",
+    "source_name": "alexeygrigorev/data-science-interviews",
+    "fresh": false
+   },
+   {
+    "id": "790bf9fc91d8",
+    "text": "How does CLIP work, and how does it connect images and text?",
+    "topic": "deep_learning",
+    "difficulty": "medium",
+    "hint": "CLIP uses dual encoders (image and text) trained via contrastive learning on a massive web dataset. It maps both modalities into a shared embedding space to maximize cosine similarity of valid pairs.",
+    "source_url": "https://github.com/amitshekhariitbhu/machine-learning-interview-questions/blob/HEAD/README.md",
+    "source_name": "amitshekhariitbhu/machine-learning-interview-questions",
+    "fresh": false
+   },
+   {
+    "id": "c5bdd03d5060",
+    "text": "The model's context window holds 200,000 tokens. Why would you still build retrieval?",
+    "topic": "llms",
+    "difficulty": "medium",
+    "hint": "Large contexts suffer from the 'lost in the middle' phenomenon, high latency, and massive compute costs. Retrieval keeps the context focused, reduces noise, and scales efficiently to dynamic knowledge bases.",
+    "source_url": "https://ophyai.com/blog/interview-tips/ai-engineer-interview-questions",
+    "source_name": "ophyai.com",
+    "fresh": true
+   },
+   {
+    "id": "34fc6aefaa9f",
+    "text": "Explain self-attention. What is its computational complexity, and what are your options when contexts get long?",
+    "topic": "llms",
+    "difficulty": "medium",
+    "hint": "Self-attention computes pairwise token similarities yielding $O(N^2)$ complexity. Address long contexts using FlashAttention, sparse attention patterns, linear attention variants, or state-space models.",
+    "source_url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/HEAD/README.md",
+    "source_name": "pallavi-shekhar/ai-engineering-interview-questions-company-wise",
+    "fresh": false
+   },
+   {
+    "id": "da8562279331",
+    "text": "What are the trade-offs of choosing a higher embedding dimension (e.g., 1024 vs 512) in a RAG application, and how does it affect retrieval accuracy, vector storage, and latency?",
+    "topic": "rag_agents",
+    "difficulty": "medium",
+    "hint": "Higher dimensions capture richer semantic nuances to boost retrieval accuracy, but increase memory footprint, vector storage costs, and search latency. Balance these via quantization or dimensionality reduction.",
+    "source_url": "https://www.linkedin.com/posts/nipun-vig_aiengineer-aiengineering-rag-activity-7529470717365600256-Gm4w",
+    "source_name": "LinkedIn",
+    "fresh": true
+   },
+   {
+    "id": "2614c376a915",
+    "text": "How does hybrid search work in RAG systems, and how do you evaluate RAG pipeline performance?",
+    "topic": "rag_agents",
+    "difficulty": "hard",
+    "hint": "Hybrid search combines sparse keyword search (BM25) with dense vector retrieval using score normalization and reciprocal rank fusion. Evaluate performance using end-to-end RAG metrics like Ragas or TruLens covering faithfulness, answer relevance, and context recall.",
+    "source_url": "https://www.linkedin.com/posts/v-chandra-sekhar_cognizant-india-aiml-engineer-interview-activity-7532628156139302912-Tvm3",
+    "source_name": "LinkedIn",
+    "fresh": true
+   },
+   {
+    "id": "a8221a328aa0",
+    "text": "How do you prevent an AI agent with database access from executing unauthorized write or delete operations?",
+    "topic": "rag_agents",
+    "difficulty": "hard",
+    "hint": "Enforce least privilege using read-only database credentials, parameterized queries, and an explicit API abstraction layer. Use an LLM guardrail or intent classifier to block destructive statements before execution.",
+    "source_url": "https://www.linkedin.com/posts/bharath-reddy-35a405195_he-listed-mcp-langgraph-and-ai-agents-on-activity-7538543956440113152-XRKH",
+    "source_name": "LinkedIn",
+    "fresh": true
+   },
+   {
+    "id": "d0f38ebb9521",
+    "text": "What is shadow deployment in machine learning?",
+    "topic": "mlops",
+    "difficulty": "easy",
+    "hint": "Shadow deployment routes live production traffic to a new model version asynchronously, logging its predictions without returning them to the user. It evaluates live performance and latency safely without risking user experience.",
+    "source_url": "https://github.com/amitshekhariitbhu/machine-learning-interview-questions/blob/HEAD/README.md",
+    "source_name": "amitshekhariitbhu/machine-learning-interview-questions",
+    "fresh": false
+   },
+   {
+    "id": "6268d3ce216b",
+    "text": "Define TTFT and TPOT. Which one does a larger batch hurt?",
+    "topic": "mlops",
+    "difficulty": "easy",
+    "hint": "TTFT measures time to first token, while TPOT measures time per output token. Larger batches primarily degrade TPOT due to increased memory bandwidth pressure during autoregressive decoding.",
+    "source_url": "https://github.com/alirezadir/machine-learning-interviews/blob/HEAD/src/genai/topics/continuous-batching.md",
+    "source_name": "alirezadir/machine-learning-interviews",
+    "fresh": false
+   },
+   {
+    "id": "f0e0cfff8b77",
+    "text": "Design an assistant that handles customer refunds.",
+    "topic": "system_design",
+    "difficulty": "hard",
+    "hint": "Design with deterministic business logic, state machines, and human-in-the-loop validation rather than raw LLM autonomy. Include secure API integrations, strict guardrails, and audit logging.",
+    "source_url": "https://sharpskill.dev/en/blog/ai-engineering/ai-engineer-interview-questions-2026",
+    "source_name": "sharpskill.dev",
+    "fresh": true
+   },
+   {
+    "id": "f9b507e64219",
+    "text": "How would you design a private document search assistant using RAG for a hospital with 50 million documents under strict health privacy rules?",
+    "topic": "system_design",
+    "difficulty": "hard",
+    "hint": "Emphasize data privacy with on-premise deployments or secure VPCs, role-based access control, and robust encryption. Implement a hybrid RAG pipeline with strict evaluation for hallucinations.",
+    "source_url": "https://www.aicodex.to/articles/forward-deployed-engineer-interview-questions",
+    "source_name": "aicodex.to",
+    "fresh": true
+   },
+   {
+    "id": "4d170b27c3c2",
+    "text": "vLLM, SGLang, TensorRT-LLM, TGI, llama.cpp/Ollama - how do you choose a serving stack?",
+    "topic": "system_design",
+    "difficulty": "hard",
+    "hint": "Choose based on hardware constraints, serving scale, latency needs, and feature requirements like continuous batching or PagedAttention. Compare developer ergonomics, quantization support, and multi-node orchestration.",
+    "source_url": "https://github.com/ombharatiya/AI-Engineer-Interview-Questions/blob/HEAD/08-inference-and-production/questions.md",
+    "source_name": "ombharatiya/AI-Engineer-Interview-Questions",
+    "fresh": false
+   },
+   {
+    "id": "e5a6c056155c",
+    "text": "What happens to our linear regression model if we have three columns in our data: x, y, z — and z is a sum of x and y?",
+    "topic": "stats_math",
+    "difficulty": "medium",
+    "hint": "Multicollinearity occurs, making the design matrix singular and non-invertible. Ordinary least squares coefficients become unstable and have infinite variance.",
+    "source_url": "https://github.com/alexeygrigorev/data-science-interviews/blob/HEAD/theory.md",
+    "source_name": "alexeygrigorev/data-science-interviews",
+    "fresh": false
+   },
+   {
+    "id": "20d5efc3dc35",
+    "text": "What were the experiment unit, sample, duration, and guardrails?",
+    "topic": "stats_math",
+    "difficulty": "medium",
+    "hint": "Define the experiment unit for randomization, sample size for statistical power, duration to capture weekly seasonality, and guardrail metrics to prevent regressions.",
+    "source_url": "https://github.com/alirezadir/machine-learning-interviews/blob/HEAD/src/ml-depth.md",
+    "source_name": "alirezadir/machine-learning-interviews",
+    "fresh": false
+   },
+   {
+    "id": "7c0cc1f40417",
+    "text": "Write the host-side runtime that feeds a deterministic accelerator across many chips. What is genuinely hard about it?",
+    "topic": "coding",
+    "difficulty": "hard",
+    "hint": "Focus on deterministic scheduling, low-latency inter-chip communication, memory management, and deadlock prevention. Handling synchronization and hardware faults across distributed accelerators is extremely difficult.",
+    "source_url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/HEAD/README.md",
+    "source_name": "pallavi-shekhar/ai-engineering-interview-questions-company-wise",
+    "fresh": false
+   }
+  ],
+  "deep_dive": {
+   "id": "2614c376a915",
+   "text": "How does hybrid search work in RAG systems, and how do you evaluate RAG pipeline performance?",
+   "answer": "Hybrid search combines sparse keyword algorithms like BM25 with dense vector retrieval to capture both exact lexical matches and deep semantic meaning. Sparse search excels at specific identifiers, acronyms, and rare terms, while dense search handles paraphrases and conceptual queries. These distinct scoring distributions must be normalized before fusion, typically using Reciprocal Rank Fusion or convex combination weights, ensuring neither modality dominates the final ranked list.\n\nEvaluating a RAG pipeline requires decoupling retrieval performance from generation quality. For retrieval, metrics like context recall and precision measure whether the right chunks were surfaced from the corpus. For generation, frameworks evaluate faithfulness to ensure answers are derived strictly from retrieved context, alongside answer relevance to the user query.\n\nProduction debugging involves tracking these metrics alongside latency and cost thresholds. When regressions occur, tracing failures back to the specific pipeline component—whether a poor chunking strategy, a weak embedding model, or hallucination in the LLM—allows for targeted iterative improvements."
+  },
+  "campaign_id": null
  }
 ]
