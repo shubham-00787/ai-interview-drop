@@ -2247,6 +2247,6 @@
    "text": "How does self-attention actually work?",
    "answer": "Self-attention transforms input embeddings into contextualized representations by allowing every token in a sequence to dynamically weigh the importance of every other token. This mechanism operates on three matrices derived from the input embeddings: Queries (Q), Keys (K), and Values (V), which are linear projections of the input data.\n\nMathematically, the core computation uses the scaled dot-product attention formula. We calculate the dot product between the Query and transposed Key matrices to determine token-to-token compatibility scores. These scores are scaled down by the square root of the key dimension to prevent gradients from vanishing through the softmax function, especially in high-dimensional spaces.\n\nNext, a softmax function normalizes these scaled scores into probability weights that sum to one. Finally, these attention weights are multiplied by the Value matrix, producing a weighted sum where each token representation incorporates information from the entire context.\n\nIn practice, models use multi-head attention to run this process in parallel across different subspaces. This enables the model to simultaneously attend to information from different representation subspaces, capturing syntactic, semantic, and positional relationships effectively."
   },
-  "campaign_id": null
+  "campaign_id": 17
  }
 ]
