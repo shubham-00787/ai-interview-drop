@@ -2074,5 +2074,179 @@
    "answer": "Hybrid search combines sparse keyword algorithms like BM25 with dense vector retrieval to capture both exact lexical matches and deep semantic meaning. Sparse search excels at specific identifiers, acronyms, and rare terms, while dense search handles paraphrases and conceptual queries. These distinct scoring distributions must be normalized before fusion, typically using Reciprocal Rank Fusion or convex combination weights, ensuring neither modality dominates the final ranked list.\n\nEvaluating a RAG pipeline requires decoupling retrieval performance from generation quality. For retrieval, metrics like context recall and precision measure whether the right chunks were surfaced from the corpus. For generation, frameworks evaluate faithfulness to ensure answers are derived strictly from retrieved context, alongside answer relevance to the user query.\n\nProduction debugging involves tracking these metrics alongside latency and cost thresholds. When regressions occur, tracing failures back to the specific pipeline component—whether a poor chunking strategy, a weak embedding model, or hallucination in the LLM—allows for targeted iterative improvements."
   },
   "campaign_id": 16
+ },
+ {
+  "number": 13,
+  "date": "2026-12-24T13:03:24+00:00",
+  "title": "Self-Attention, Transformer design and the bias-variance tradeoff",
+  "subject": "#13: Self-Attention, Transformer design and the bias-variance tradeoff",
+  "topics": [
+   "coding",
+   "deep_learning",
+   "llms",
+   "ml_fundamentals",
+   "mlops",
+   "rag_agents",
+   "stats_math",
+   "system_design"
+  ],
+  "questions": [
+   {
+    "id": "8592df512f32",
+    "text": "Explain the bias-variance tradeoff. How do you tell which one is hurting your model?",
+    "topic": "ml_fundamentals",
+    "difficulty": "easy",
+    "hint": "Define bias as error from erroneous assumptions and variance as sensitivity to training fluctuations. High bias means underfitting, spotted via high training and validation error; high variance means overfitting, spotted via a large gap between low training and high validation error.",
+    "source_url": "https://github.com/ombharatiya/AI-Engineer-Interview-Questions/blob/HEAD/01-ml-and-dl-foundations/questions.md",
+    "source_name": "ombharatiya/AI-Engineer-Interview-Questions",
+    "fresh": false
+   },
+   {
+    "id": "53744f7b82f5",
+    "text": "What is the vanishing and exploding gradient problem?",
+    "topic": "deep_learning",
+    "difficulty": "medium",
+    "hint": "Explain how gradients shrink exponentially via chain rule in deep networks with bad activations, or explode due to large weights. Mention mitigations like residual connections, normalization layers, gradient clipping, and better activation functions like ReLU.",
+    "source_url": "https://www.linkedin.com/posts/ronak-k-2b1974214_deeplearning-aiengineer-dlinterview-activity-7526593143937523712-mc95",
+    "source_name": "LinkedIn",
+    "fresh": true
+   },
+   {
+    "id": "c2ab67d8e07e",
+    "text": "How does self-attention actually work?",
+    "topic": "deep_learning",
+    "difficulty": "hard",
+    "hint": "Break down queries, keys, and values, the scaled dot-product formula, and why division by the square root of the key dimension prevents vanishing gradients in the softmax.",
+    "source_url": "https://www.linkedin.com/posts/sanjay-aggi_aiengineering-generativeai-llm-activity-7537474229647224832-w6l8",
+    "source_name": "LinkedIn",
+    "fresh": true
+   },
+   {
+    "id": "6eea74ad2f65",
+    "text": "Explain the Transformer architecture step-by-step, focusing on self-attention and positional encodings.",
+    "topic": "llms",
+    "difficulty": "medium",
+    "hint": "Cover the encoder-decoder structure, tokenization, positional encodings for sequence order, multi-head self-attention, feed-forward networks, layer normalization, and residual connections.",
+    "source_url": "https://dataford.io/interview-guides/accenture/genai-engineer",
+    "source_name": "dataford.io",
+    "fresh": true
+   },
+   {
+    "id": "c6e6fcaf587a",
+    "text": "What is Model Context Protocol (MCP), and how does it standardize tool integration?",
+    "topic": "rag_agents",
+    "difficulty": "medium",
+    "hint": "Describe MCP as an open standard by Anthropic that provides a secure, unified protocol for connecting AI models to data sources and tools, replacing bespoke integrations.",
+    "source_url": "https://github.com/amitshekhariitbhu/ai-engineering-interview-questions/blob/HEAD/README.md",
+    "source_name": "amitshekhariitbhu/ai-engineering-interview-questions",
+    "fresh": true
+   },
+   {
+    "id": "c8c30052c3a5",
+    "text": "How would you evaluate a RAG application?",
+    "topic": "rag_agents",
+    "difficulty": "medium",
+    "hint": "Discuss evaluation frameworks like RAG Triad (context relevance, groundedness, answer relevance), using LLM-as-a-judge, and tracking retrieval metrics like MRR and NDCG.",
+    "source_url": "https://www.linkedin.com/posts/priyanka-d-todkar_accenture-aiengineer-machinelearning-activity-7527364242115616768-Qc2F",
+    "source_name": "LinkedIn",
+    "fresh": true
+   },
+   {
+    "id": "ad9c48d7eb62",
+    "text": "When do multi-agent systems break down, and when is a single agent the better choice?",
+    "topic": "rag_agents",
+    "difficulty": "hard",
+    "hint": "Focus on failure modes like infinite loops, error propagation, and compounding costs. Argue for single agents when tasks are deterministic or linear.",
+    "source_url": "https://github.com/amitshekhariitbhu/ai-engineering-interview-questions/blob/HEAD/README.md",
+    "source_name": "amitshekhariitbhu/ai-engineering-interview-questions",
+    "fresh": false
+   },
+   {
+    "id": "dab62e77ea80",
+    "text": "Take a working GenAI agent prototype to production for an enterprise. What's your checklist between demo and launch?",
+    "topic": "mlops",
+    "difficulty": "medium",
+    "hint": "Highlight security, deterministic guardrails, latency budgets, rate limiting, cost controls, fallback mechanisms, and robust logging for auditing.",
+    "source_url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/HEAD/README.md",
+    "source_name": "pallavi-shekhar/ai-engineering-interview-questions-company-wise",
+    "fresh": false
+   },
+   {
+    "id": "c3dcacd728f5",
+    "text": "Walk me through the latency budget of a query: query understanding → retrieval → rerank → LLM answer. Where do you spend and where do you cut?",
+    "topic": "mlops",
+    "difficulty": "medium",
+    "hint": "Break down latency distribution across components, showing where optimization matters most like caching retrieval results and parallelizing calls.",
+    "source_url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/HEAD/README.md",
+    "source_name": "pallavi-shekhar/ai-engineering-interview-questions-company-wise",
+    "fresh": false
+   },
+   {
+    "id": "c7e1a43beebf",
+    "text": "When would you NOT use an AI agent?",
+    "topic": "system_design",
+    "difficulty": "medium",
+    "hint": "Identify scenarios requiring high determinism, strict safety guarantees, low latency, or simple CRUD workflows where traditional software is superior.",
+    "source_url": "https://www.linkedin.com/posts/samarasimhapeyala_agenticai-aiengineering-interviewpreparation-activity-7537456248825384960-1mnk",
+    "source_name": "LinkedIn",
+    "fresh": true
+   },
+   {
+    "id": "6be7a963d388",
+    "text": "How would you design an AI agent that autonomously completes complex tasks?",
+    "topic": "system_design",
+    "difficulty": "hard",
+    "hint": "Mention planning loops, tool use execution, memory management, reflection steps, and safe execution sandboxes.",
+    "source_url": "https://www.linkedin.com/posts/samarasimhapeyala_agenticai-aiengineering-interviewpreparation-activity-7537456248825384960-1mnk",
+    "source_name": "LinkedIn",
+    "fresh": true
+   },
+   {
+    "id": "54d577c5ca4e",
+    "text": "How does the system design behave when the model is slow, partly wrong, inconsistent, or unavailable, and how do you handle human handoffs?",
+    "topic": "system_design",
+    "difficulty": "hard",
+    "hint": "Address circuit breakers, graceful degradation, fallback prompts, confidence thresholding, and seamless routing to human operators.",
+    "source_url": "https://www.linkedin.com/pulse/how-vet-ai-engineers-before-you-hire-2026-framework-engineering-plshc",
+    "source_name": "LinkedIn",
+    "fresh": true
+   },
+   {
+    "id": "6809ff5a9d7f",
+    "text": "What are z-score and t-score? When do you use each?",
+    "topic": "stats_math",
+    "difficulty": "easy",
+    "hint": "Define z-score for known population variance using standard normal distribution, and t-score for small samples with unknown population variance using Student's t-distribution.",
+    "source_url": "https://github.com/amitshekhariitbhu/machine-learning-interview-questions/blob/HEAD/README.md",
+    "source_name": "amitshekhariitbhu/machine-learning-interview-questions",
+    "fresh": false
+   },
+   {
+    "id": "bf5620fb8dbd",
+    "text": "What is cosine similarity, and how is it different from Euclidean distance?",
+    "topic": "stats_math",
+    "difficulty": "easy",
+    "hint": "Explain cosine similarity as measuring the angle between vectors ignoring magnitude, whereas Euclidean distance measures straight-line magnitude difference in vector space.",
+    "source_url": "https://github.com/amitshekhariitbhu/machine-learning-interview-questions/blob/HEAD/README.md",
+    "source_name": "amitshekhariitbhu/machine-learning-interview-questions",
+    "fresh": false
+   },
+   {
+    "id": "1e39a207a2c5",
+    "text": "Implement scaled dot-product attention in NumPy or PyTorch with a causal mask, and test it against a reference.",
+    "topic": "coding",
+    "difficulty": "medium",
+    "hint": "Provide clean tensor operations for query, key, value matrix multiplications, scaling, masking out upper triangles with negative infinity, and applying softmax.",
+    "source_url": "https://heynatively.com/interview-questions/nvidia-machine-learning-engineer",
+    "source_name": "heynatively.com",
+    "fresh": true
+   }
+  ],
+  "deep_dive": {
+   "id": "c2ab67d8e07e",
+   "text": "How does self-attention actually work?",
+   "answer": "Self-attention transforms input embeddings into contextualized representations by allowing every token in a sequence to dynamically weigh the importance of every other token. This mechanism operates on three matrices derived from the input embeddings: Queries (Q), Keys (K), and Values (V), which are linear projections of the input data.\n\nMathematically, the core computation uses the scaled dot-product attention formula. We calculate the dot product between the Query and transposed Key matrices to determine token-to-token compatibility scores. These scores are scaled down by the square root of the key dimension to prevent gradients from vanishing through the softmax function, especially in high-dimensional spaces.\n\nNext, a softmax function normalizes these scaled scores into probability weights that sum to one. Finally, these attention weights are multiplied by the Value matrix, producing a weighted sum where each token representation incorporates information from the entire context.\n\nIn practice, models use multi-head attention to run this process in parallel across different subspaces. This enables the model to simultaneously attend to information from different representation subspaces, capturing syntactic, semantic, and positional relationships effectively."
+  },
+  "campaign_id": null
  }
 ]
