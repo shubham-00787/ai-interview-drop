@@ -2421,6 +2421,6 @@
    "text": "How would you reduce LLM application latency without hurting quality?",
    "answer": "Reducing LLM application latency requires addressing both time-to-first-token and token generation throughput without degrading output quality. I start by optimizing the serving infrastructure. Enabling continuous batching and PagedAttention prevents memory fragmentation and maximizes GPU utilization, directly lowering queuing delays under high concurrency.\n\nNext, I target algorithmic speedups. Speculative decoding using a smaller draft model can accelerate autoregressive generation significantly, especially when validation acceptance rates are high. For memory constraints, applying INT8 or INT4 quantization reduces VRAM footprint and speeds up memory-bandwidth-bound token generation phases.\n\nAt the application layer, I implement prompt caching for static system prompts and few-shot examples to bypass redundant prefill computation. Semantic caching for frequent user queries further eliminates inference overhead entirely. Finally, I prune verbose system instructions and leverage structured output constraints to minimize unnecessary generated tokens."
   },
-  "campaign_id": null
+  "campaign_id": 18
  }
 ]
