@@ -2248,5 +2248,179 @@
    "answer": "Self-attention transforms input embeddings into contextualized representations by allowing every token in a sequence to dynamically weigh the importance of every other token. This mechanism operates on three matrices derived from the input embeddings: Queries (Q), Keys (K), and Values (V), which are linear projections of the input data.\n\nMathematically, the core computation uses the scaled dot-product attention formula. We calculate the dot product between the Query and transposed Key matrices to determine token-to-token compatibility scores. These scores are scaled down by the square root of the key dimension to prevent gradients from vanishing through the softmax function, especially in high-dimensional spaces.\n\nNext, a softmax function normalizes these scaled scores into probability weights that sum to one. Finally, these attention weights are multiplied by the Value matrix, producing a weighted sum where each token representation incorporates information from the entire context.\n\nIn practice, models use multi-head attention to run this process in parallel across different subspaces. This enables the model to simultaneously attend to information from different representation subspaces, capturing syntactic, semantic, and positional relationships effectively."
   },
   "campaign_id": 17
+ },
+ {
+  "number": 14,
+  "date": "2026-12-28T15:20:24+00:00",
+  "title": "LLM Latency, KV Caches and Parallelism",
+  "subject": "#14: LLM Latency, KV Caches and Parallelism",
+  "topics": [
+   "coding",
+   "deep_learning",
+   "llms",
+   "ml_fundamentals",
+   "mlops",
+   "rag_agents",
+   "stats_math",
+   "system_design"
+  ],
+  "questions": [
+   {
+    "id": "af17f1624ab9",
+    "text": "Do we need ML to solve this problem?",
+    "topic": "ml_fundamentals",
+    "difficulty": "easy",
+    "hint": "Discuss heuristics, deterministic rules, and simpler programmatic baselines before introducing ML complexity.",
+    "source_url": "https://github.com/alirezadir/machine-learning-interviews/blob/HEAD/src/MLSD/ml-system-design.md",
+    "source_name": "alirezadir/machine-learning-interviews",
+    "fresh": false
+   },
+   {
+    "id": "21150d79da3a",
+    "text": "When would you choose K-means and when DBScan?",
+    "topic": "ml_fundamentals",
+    "difficulty": "easy",
+    "hint": "Compare cluster shapes, density handling, noise robustness, and parameter tuning requirements.",
+    "source_url": "https://github.com/alexeygrigorev/data-science-interviews/blob/HEAD/theory.md",
+    "source_name": "alexeygrigorev/data-science-interviews",
+    "fresh": false
+   },
+   {
+    "id": "fbe4fab37a9f",
+    "text": "How does BERT work and what are its primary limitations?",
+    "topic": "deep_learning",
+    "difficulty": "medium",
+    "hint": "Mention bidirectional context via masked language modeling and token sequence length quadratic scaling limits.",
+    "source_url": "https://www.linkedin.com/posts/aptai-learn_wipro-aiml-engineer-interview-experience-activity-7531181118805479424-Z_8P",
+    "source_name": "LinkedIn",
+    "fresh": true
+   },
+   {
+    "id": "e28d4d9778c3",
+    "text": "Explain tensor parallelism vs pipeline parallelism for inference. When do you need each?",
+    "topic": "llms",
+    "difficulty": "hard",
+    "hint": "Contrast intra-layer tensor slicing against inter-layer stage splitting based on latency versus memory constraints.",
+    "source_url": "https://github.com/ombharatiya/AI-Engineer-Interview-Questions/blob/HEAD/08-inference-and-production/questions.md",
+    "source_name": "ombharatiya/AI-Engineer-Interview-Questions",
+    "fresh": true
+   },
+   {
+    "id": "90b37c51e675",
+    "text": "Walk me through training a reasoning model with RLVR. Why GRPO instead of PPO, and what breaks in practice?",
+    "topic": "llms",
+    "difficulty": "hard",
+    "hint": "Explain group relative policy optimization removing the critic network and reward hacking failure modes.",
+    "source_url": "https://github.com/ombharatiya/AI-Engineer-Interview-Questions/blob/HEAD/02-llm-fundamentals/questions.md",
+    "source_name": "ombharatiya/AI-Engineer-Interview-Questions",
+    "fresh": false
+   },
+   {
+    "id": "7c5e0bda2716",
+    "text": "What is reranking? How does a cross-encoder reranker improve retrieval quality compared with vector similarity search?",
+    "topic": "rag_agents",
+    "difficulty": "medium",
+    "hint": "Describe joint query-document self-attention capturing deep semantic interactions over bi-encoder vector dot products.",
+    "source_url": "https://www.linkedin.com/posts/akhila-g_interview-questions-agentic-ai-engineer-activity-7529004275159605248-3rnV",
+    "source_name": "LinkedIn",
+    "fresh": true
+   },
+   {
+    "id": "5d2aae0c9715",
+    "text": "What are the key differences between LangChain and LangGraph?",
+    "topic": "rag_agents",
+    "difficulty": "medium",
+    "hint": "Contrast chain-based linear execution flows with cyclic stateful graph architectures required for agentic loops.",
+    "source_url": "https://www.linkedin.com/posts/priyanka-d-todkar_ey-genaiengineer-interviewexperience-activity-7534821670763683840-ayte",
+    "source_name": "LinkedIn",
+    "fresh": true
+   },
+   {
+    "id": "a4fc9e583272",
+    "text": "An assistant retrieves the correct policy document, but still gives customers the wrong answer. What would you investigate?",
+    "topic": "rag_agents",
+    "difficulty": "hard",
+    "hint": "Inspect prompt instructions, context window noise, generation temperature, and reasoning failure modes.",
+    "source_url": "https://medium.com/@slc168/real-world-ai-engineering-interview-questions-rag-agents-evals-scale-97d43c8ddb87",
+    "source_name": "medium.com",
+    "fresh": true
+   },
+   {
+    "id": "3153429e55a4",
+    "text": "How would you evaluate an LLM-based system?",
+    "topic": "mlops",
+    "difficulty": "medium",
+    "hint": "Cover automated evaluation suites, LLM-as-a-judge patterns, human-in-the-loop validation, and unit testing frameworks.",
+    "source_url": "https://x.com/_jaydeepkarale/status/2126980940295770500",
+    "source_name": "X",
+    "fresh": true
+   },
+   {
+    "id": "d892b9b62f60",
+    "text": "How do you safely release a new machine learning model to production using techniques like shadow deployments, canary releases, and A/B testing?",
+    "topic": "mlops",
+    "difficulty": "medium",
+    "hint": "Explain traffic mirroring, incremental fractional routing, and statistical metric evaluation for safe rollouts.",
+    "source_url": "https://www.youtube.com/watch?v=vjdj_zAXrVY",
+    "source_name": "youtube.com",
+    "fresh": true
+   },
+   {
+    "id": "a66191054187",
+    "text": "What were latency, throughput, memory, and cost budgets?",
+    "topic": "system_design",
+    "difficulty": "medium",
+    "hint": "Define time-to-first-token, token generation rate, VRAM limits, and infrastructure cost constraints.",
+    "source_url": "https://github.com/alirezadir/machine-learning-interviews/blob/HEAD/src/ml-depth.md",
+    "source_name": "alirezadir/machine-learning-interviews",
+    "fresh": false
+   },
+   {
+    "id": "5de396dd8d51",
+    "text": "How would you reduce LLM application latency without hurting quality?",
+    "topic": "system_design",
+    "difficulty": "hard",
+    "hint": "Cover KV caching, speculative decoding, quantization, and prompt compression techniques to optimize inference speed.",
+    "source_url": "https://www.linkedin.com/posts/naresh-edagotti-6a71a1233_i-thought-i-was-ready-for-my-ai-engineer-activity-7526828690685530112-3edT",
+    "source_name": "LinkedIn",
+    "fresh": true
+   },
+   {
+    "id": "76100ebcd384",
+    "text": "How would you compute attention across 128K tokens using 4 GPUs without storing all keys and values on any single GPU?",
+    "topic": "system_design",
+    "difficulty": "hard",
+    "hint": "Explain ring attention or sequence parallel partitioning to distribute keys and values across multiple accelerators.",
+    "source_url": "https://x.com/_avichawla/status/2134572174849835013",
+    "source_name": "X",
+    "fresh": true
+   },
+   {
+    "id": "94e0551b9148",
+    "text": "How do you assess if a feature is statistically significant?",
+    "topic": "stats_math",
+    "difficulty": "medium",
+    "hint": "Mention hypothesis testing, p-values, confidence intervals, and feature importance permutation methods.",
+    "source_url": "https://github.com/amitshekhariitbhu/machine-learning-interview-questions/blob/HEAD/README.md",
+    "source_name": "amitshekhariitbhu/machine-learning-interview-questions",
+    "fresh": false
+   },
+   {
+    "id": "24a78c3f2a1e",
+    "text": "What is the difference between a list, tuple, set, and dictionary in Python?",
+    "topic": "coding",
+    "difficulty": "easy",
+    "hint": "Compare mutability, ordering, duplicate allowance, and lookup time complexities across data structures.",
+    "source_url": "https://www.linkedin.com/posts/samarasimhapeyala_machinelearning-mlengineer-aiengineering-activity-7527321248821895168-DdoH",
+    "source_name": "LinkedIn",
+    "fresh": true
+   }
+  ],
+  "deep_dive": {
+   "id": "5de396dd8d51",
+   "text": "How would you reduce LLM application latency without hurting quality?",
+   "answer": "Reducing LLM application latency requires addressing both time-to-first-token and token generation throughput without degrading output quality. I start by optimizing the serving infrastructure. Enabling continuous batching and PagedAttention prevents memory fragmentation and maximizes GPU utilization, directly lowering queuing delays under high concurrency.\n\nNext, I target algorithmic speedups. Speculative decoding using a smaller draft model can accelerate autoregressive generation significantly, especially when validation acceptance rates are high. For memory constraints, applying INT8 or INT4 quantization reduces VRAM footprint and speeds up memory-bandwidth-bound token generation phases.\n\nAt the application layer, I implement prompt caching for static system prompts and few-shot examples to bypass redundant prefill computation. Semantic caching for frequent user queries further eliminates inference overhead entirely. Finally, I prune verbose system instructions and leverage structured output constraints to minimize unnecessary generated tokens."
+  },
+  "campaign_id": null
  }
 ]
