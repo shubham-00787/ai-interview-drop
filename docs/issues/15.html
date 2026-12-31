@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#15: Agent memory, LoRA vs full fine-tuning and token optimization · The AI/ML Interview Drop</title>
+<meta name="description" content="15 AI/ML engineer interview questions, twice a week. Collected from what practitioners are asking right now.">
+<meta property="og:title" content="#15: Agent memory, LoRA vs full fine-tuning and token optimization · The AI/ML Interview Drop">
+<meta property="og:description" content="15 AI/ML engineer interview questions, twice a week. Collected from what practitioners are asking right now.">
+<meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151412" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c2410c'/%3E%3Ctext x='16' y='23' font-family='Georgia' font-size='20' font-weight='700' fill='white' text-anchor='middle'%3E%3F%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../index.html" aria-label="The AI/ML Interview Drop home">
+      <span class="mark" aria-hidden="true">?</span>
+      <span class="brand-name">The AI/ML Interview Drop</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="../start.html">Start here</a>
+      <a href="../archive.html">Archive</a>
+      <a class="btn btn-small" href="#subscribe">Subscribe</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap">
+  <p class="crumbs"><a href="../archive.html">← All issues</a></p>
+  <article class="issue"><header class="issue-head">
+  <p class="kicker">Issue #15 · Dec 31, 2026 · 15 questions</p>
+  <h1 class="issue-title">Agent memory, LoRA vs full fine-tuning and token optimization</h1>
+  <p class="lede">Answer each one out loud before opening the hint. Anything you can't explain clearly in two minutes goes on your study list.</p>
+  <p class="issue-actions"><a class="btn btn-ghost btn-small" href="../pdf/issue-15.pdf" download>
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>
+    Download PDF with hints</a></p>
+  <nav class="jump" aria-label="Topics in this issue">
+<a href="#t-15-ml_fundamentals">ML Fundamentals <span>1</span></a><a href="#t-15-deep_learning">Deep Learning <span>2</span></a><a href="#t-15-llms">LLMs &amp; Transformers <span>2</span></a><a href="#t-15-rag_agents">RAG &amp; Agents <span>3</span></a><a href="#t-15-mlops">MLOps &amp; Production <span>2</span></a><a href="#t-15-system_design">ML / AI System Design <span>2</span></a><a href="#t-15-stats_math">Stats &amp; Math <span>1</span></a><a href="#t-15-coding">Coding &amp; Implementation <span>2</span></a>  </nav>
+</header>
+
+<div class="progress" data-total="15" aria-live="polite">
+  <div class="progress-bar"><span style="width:0%"></span></div>
+  <p><strong class="progress-n">0</strong> of 15 you can answer</p>
+</div>
+
+<section class="deep" aria-labelledby="deep-15">
+  <p class="kicker">Deep dive</p>
+  <h2 id="deep-15">How do you manage and extend agent memory when it loses context over long multi-step tasks?</h2>
+  <details class="deep-answer"><summary>Try it first, then read a model answer</summary>
+<p>Managing agent memory over long multi-step tasks requires a tiered architecture that mirrors human cognitive storage. Short-term interactions live in an active context window, but as tasks grow, this buffer overflows. To prevent catastrophic forgetting, I implement a hierarchical memory split comprising working memory, episodic memory, and semantic storage.</p><p>Working memory is the active prompt context, managed via dynamic pruning and sliding-window attention. When steps exceed capacity, older turns are offloaded to an episodic vector store via background asynchronous summarization. Critical facts, user preferences, and intermediate state variables are extracted into a structured key-value semantic store to ensure precise retrieval without bloating the context.</p><p>Retrieval relies on a hybrid strategy combining semantic similarity search and recency weighting. When the agent initiates a new step, it queries both the episodic logs and semantic profile to surface relevant history. Furthermore, maintaining a scratchpad or explicit plan of action helps the agent anchor its long-term goals despite context compression.</p><p>Finally, to avoid pollution from outdated or hallucinated agent states, I implement memory validation routines. Periodic reflection steps allow the agent to evaluate its accumulated memory against ground truth tool outputs, pruning contradictory entries and maintaining a clean, deterministic state representation.</p>  </details>
+</section>
+
+<section class="topic" id="t-15-ml_fundamentals">
+  <h2 class="topic-h">ML Fundamentals</h2>
+  <ol class="qs">
+<li class="q" id="q-529ec13594f1" data-qid="529ec13594f1">
+  <span class="q-num" aria-hidden="true">01</span>
+  <div class="q-body">
+    <p class="q-text">How would you handle missing values and imbalanced datasets?</p>
+    <div class="q-meta">
+      <span class="diff diff-medium"><span class="dot" aria-hidden="true"></span>Medium</span>
+<span class="fresh">Asked this week</span>      <a class="src" href="https://www.linkedin.com/posts/priyanka-d-todkar_artificialintelligence-machinelearning-activity-7531559473027616768-ZyrK" rel="noopener" target="_blank">via LinkedIn</a>
+    </div>
+    <div class="q-actions">
+      <details class="hint"><summary><span class="closed-label">Show hint</span><span class="open-label">Hide hint</span></summary><p><strong>A strong answer covers:</strong> Mention imputation strategies like MICE or median filling, and address class imbalance using SMOTE, focal loss, or cost-sensitive learning.</p></details>
+      <label class="know"><input type="checkbox" data-know="529ec13594f1"> <span>I can answer this</span></label>
+    </div>
+  </div>
+</li>
+  </ol>
+</section>
+<section class="topic" id="t-15-deep_learning">
+  <h2 class="topic-h">Deep Learning</h2>
+  <ol class="qs">
+<li class="q" id="q-d1f090364a09" data-qid="d1f090364a09">
+  <span class="q-num" aria-hidden="true">02</span>
+  <div class="q-body">
+    <p class="q-text">LoRA versus full fine-tuning: when would you pick each?</p>
+    <div class="q-meta">
+      <span class="diff diff-easy"><span class="dot" aria-hidden="true"></span>Easy</span>
+      <a class="src" href="https://github.com/alirezadir/machine-learning-interviews/blob/HEAD/src/genai/topics/lora.md" rel="noopener" target="_blank">via GitHub · machine learning interviews</a>
+    </div>
+    <div class="q-actions">
+      <details class="hint"><summary><span class="closed-label">Show hint</span><span class="open-label">Hide hint</span></summary><p><strong>A strong answer covers:</strong> Compare parameter efficiency, compute budgets, and capacity limits. Discuss when task adaptation needs full weight updates versus low-rank adaptation.</p></details>
+      <label class="know"><input type="checkbox" data-know="d1f090364a09"> <span>I can answer this</span></label>
+    </div>
+  </div>
+</li>
+<li class="q" id="q-97cd0395c76c" data-qid="97cd0395c76c">
+  <span class="q-num" aria-hidden="true">03</span>
+  <div class="q-body">
+    <p class="q-text">What is teacher forcing?</p>
+    <div class="q-meta">
+      <span class="diff diff-easy"><span class="dot" aria-hidden="true"></span>Easy</span>
+      <a class="src" href="https://github.com/amitshekhariitbhu/machine-learning-interview-questions/blob/HEAD/README.md" rel="noopener" target="_blank">via GitHub · machine learning interview questions</a>
+    </div>
+    <div class="q-actions">
+      <details class="hint"><summary><span class="closed-label">Show hint</span><span class="open-label">Hide hint</span></summary><p><strong>A strong answer covers:</strong> Define teacher forcing as using ground truth tokens as inputs during training. Highlight faster convergence and exposure bias at inference.</p></details>
+      <label class="know"><input type="checkbox" data-know="97cd0395c76c"> <span>I can answer this</span></label>
+    </div>
+  </div>
+</li>
+  </ol>
+</section>
+<section class="topic" id="t-15-llms">
+  <h2 class="topic-h">LLMs &amp; Transformers</h2>
+  <ol class="qs">
+<li class="q" id="q-4b7176dc566e" data-qid="4b7176dc566e">
+  <span class="q-num" aria-hidden="true">04</span>
+  <div class="q-body">
+    <p class="q-text">What are hallucinations in LLMs, and how do you mitigate them?</p>
+    <div class="q-meta">
+      <span class="diff diff-easy"><span class="dot" aria-hidden="true"></span>Easy</span>
+<span class="fresh">Asked this week</span>      <a class="src" href="https://github.com/amitshekhariitbhu/ai-engineering-interview-questions/blob/HEAD/README.md" rel="noopener" target="_blank">via GitHub · ai engineering interview questions</a>
+    </div>
+    <div class="q-actions">
+      <details class="hint"><summary><span class="closed-label">Show hint</span><span class="open-label">Hide hint</span></summary><p><strong>A strong answer covers:</strong> Explain factual fabrication caused by probabilistic next-token prediction. Propose mitigations like RAG, RLHF, constrained decoding, and robust citations.</p></details>
+      <label class="know"><input type="checkbox" data-know="4b7176dc566e"> <span>I can answer this</span></label>
+    </div>
+  </div>
+</li>
+<li class="q" id="q-2ae3b274e564" data-qid="2ae3b274e564">
+  <span class="q-num" aria-hidden="true">05</span>
+  <div class="q-body">
+    <p class="q-text">Explain self-attention step by step. What exactly are Q, K, and V?</p>
+    <div class="q-meta">
+      <span class="diff diff-easy"><span class="dot" aria-hidden="true"></span>Easy</span>
+      <a class="src" href="https://github.com/ombharatiya/AI-Engineer-Interview-Questions/blob/HEAD/02-llm-fundamentals/questions.md" rel="noopener" target="_blank">via GitHub · AI Engineer Interview Questions</a>
+    </div>
+    <div class="q-actions">
+      <details class="hint"><summary><span class="closed-label">Show hint</span><span class="open-label">Hide hint</span></summary><p><strong>A strong answer covers:</strong> Break down projections for Queries, Keys, and Values. Explain how dot-product attention computes compatibility weights and aggregates value vectors.</p></details>
+      <label class="know"><input type="checkbox" data-know="2ae3b274e564"> <span>I can answer this</span></label>
+    </div>
+  </div>
+</li>
+  </ol>
+</section>
+<section class="topic" id="t-15-rag_agents">
+  <h2 class="topic-h">RAG &amp; Agents</h2>
+  <ol class="qs">
+<li class="q" id="q-f3fca3b8823a" data-qid="f3fca3b8823a">
+  <span class="q-num" aria-hidden="true">06</span>
+  <div class="q-body">
+    <p class="q-text">An agentic research query returns a memo citing a case that was overruled. Where does that get caught?</p>
+    <div class="q-meta">
+      <span class="diff diff-medium"><span class="dot" aria-hidden="true"></span>Medium</span>
+      <a class="src" href="https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/HEAD/README.md" rel="noopener" target="_blank">via GitHub · ai engineering interview questions company wise</a>
+    </div>
+    <div class="q-actions">
+      <details class="hint"><summary><span class="closed-label">Show hint</span><span class="open-label">Hide hint</span></summary><p><strong>A strong answer covers:</strong> Focus on verification layers such as automated Shepard checks, tool-use verification, secondary retrieval passes, and legal reasoning guardrails.</p></details>
+      <label class="know"><input type="checkbox" data-know="f3fca3b8823a"> <span>I can answer this</span></label>
+    </div>
+  </div>
+</li>
+<li class="q" id="q-c7f85115d2c9" data-qid="c7f85115d2c9">
+  <span class="q-num" aria-hidden="true">07</span>
+  <div class="q-body">
+    <p class="q-text">How do you manage and extend agent memory when it loses context over long multi-step tasks?</p>
+    <div class="q-meta">
+      <span class="diff diff-hard"><span class="dot" aria-hidden="true"></span>Hard</span>
+<span class="fresh">Asked this week</span>      <a class="src" href="https://www.linkedin.com/posts/mahmoodsalah_ai-engineer-interview-this-week-practice-activity-7527754872629366784-YugT" rel="noopener" target="_blank">via LinkedIn</a>
+    </div>
+    <div class="q-actions">
+      <details class="hint"><summary><span class="closed-label">Show hint</span><span class="open-label">Hide hint</span></summary><p><strong>A strong answer covers:</strong> Discuss tiered memory structures, summarization buffers, vector retrieval for historical context, and pruning techniques to handle context limits.</p></details>
+      <label class="know"><input type="checkbox" data-know="c7f85115d2c9"> <span>I can answer this</span></label>
+    </div>
+  </div>
+</li>
+<li class="q" id="q-42e08939e5d9" data-qid="42e08939e5d9">
+  <span class="q-num" aria-hidden="true">08</span>
+  <div class="q-body">
+    <p class="q-text">Why do AI agents sometimes enter infinite loops, and how would you prevent them?</p>
+    <div class="q-meta">
+      <span class="diff diff-hard"><span class="dot" aria-hidden="true"></span>Hard</span>
+<span class="fresh">Asked this week</span>      <a class="src" href="https://www.linkedin.com/posts/jackie-carlton-b8a0bb4b_pwc-is-hiring-pwc-is-hiring-andseeking-activity-7525576953836285952-Na2A" rel="noopener" target="_blank">via LinkedIn</a>
+    </div>
+    <div class="q-actions">
+      <details class="hint"><summary><span class="closed-label">Show hint</span><span class="open-label">Hide hint</span></summary><p><strong>A strong answer covers:</strong> Identify causes like repetitive tool outputs or rigid prompts. Suggest mitigation strategies including step limits, loop detection, and backtracking.</p></details>
+      <label class="know"><input type="checkbox" data-know="42e08939e5d9"> <span>I can answer this</span></label>
+    </div>
+  </div>
+</li>
+  </ol>
+</section>
+<section class="topic" id="t-15-mlops">
+  <h2 class="topic-h">MLOps &amp; Production</h2>
+  <ol class="qs">
+<li class="q" id="q-a787014d9e1f" data-qid="a787014d9e1f">
+  <span class="q-num" aria-hidden="true">09</span>
+  <div class="q-body">
+    <p class="q-text">How do you optimize token costs and LLM latency in production?</p>
+    <div class="q-meta">
+      <span class="diff diff-medium"><span class="dot" aria-hidden="true"></span>Medium</span>
+<span class="fresh">Asked this week</span>      <a class="src" href="https://www.facebook.com/groups/1192938157789651/posts/2723089908107794" rel="noopener" target="_blank">via facebook.com</a>
+    </div>
+    <div class="q-actions">
+      <details class="hint"><summary><span class="closed-label">Show hint</span><span class="open-label">Hide hint</span></summary><p><strong>A strong answer covers:</strong> Cover prompt caching, speculative decoding, batching, quantization, and routing simple queries to smaller, cheaper models.</p></details>
+      <label class="know"><input type="checkbox" data-know="a787014d9e1f"> <span>I can answer this</span></label>
+    </div>
+  </div>
+</li>
+<li class="q" id="q-ecdca5f4868f" data-qid="ecdca5f4868f">
+  <span class="q-num" aria-hidden="true">10</span>
+  <div class="q-body">
+    <p class="q-text">How do you evaluate a manipulation policy when every trial costs robot time and every failure has physical consequences?</p>
+    <div class="q-meta">
+      <span class="diff diff-hard"><span class="dot" aria-hidden="true"></span>Hard</span>
+      <a class="src" href="https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/HEAD/README.md" rel="noopener" target="_blank">via GitHub · ai engineering interview questions company wise</a>
+    </div>
+    <div class="q-actions">
+      <details class="hint"><summary><span class="closed-label">Show hint</span><span class="open-label">Hide hint</span></summary><p><strong>A strong answer covers:</strong> Emphasize simulation-to-real transfer, offline reinforcement learning from logged demonstrations, and safety boundaries to prevent hardware damage.</p></details>
+      <label class="know"><input type="checkbox" data-know="ecdca5f4868f"> <span>I can answer this</span></label>
+    </div>
+  </div>
+</li>
+  </ol>
+</section>
+<section class="topic" id="t-15-system_design">
+  <h2 class="topic-h">ML / AI System Design</h2>
+  <ol class="qs">
+<li class="q" id="q-c1e015a35b6d" data-qid="c1e015a35b6d">
+  <span class="q-num" aria-hidden="true">11</span>
+  <div class="q-body">
+    <p class="q-text">How would you handle document updates and synchronization in a vector database?</p>
+    <div class="q-meta">
+      <span class="diff diff-medium"><span class="dot" aria-hidden="true"></span>Medium</span>
+<span class="fresh">Asked this week</span>      <a class="src" href="https://www.linkedin.com/posts/bharath-reddy-35a405195_he-had-3-months-to-prepare-for-an-ai-engineer-activity-7526222755902631936-mlyG" rel="noopener" target="_blank">via LinkedIn</a>
+    </div>
+    <div class="q-actions">
+      <details class="hint"><summary><span class="closed-label">Show hint</span><span class="open-label">Hide hint</span></summary><p><strong>A strong answer covers:</strong> Explain incremental index updates, metadata tracking, tombstoning, and background synchronization queues for handling document mutations.</p></details>
+      <label class="know"><input type="checkbox" data-know="c1e015a35b6d"> <span>I can answer this</span></label>
+    </div>
+  </div>
+</li>
+<li class="q" id="q-0c45ccd33b5f" data-qid="0c45ccd33b5f">
+  <span class="q-num" aria-hidden="true">12</span>
+  <div class="q-body">
+    <p class="q-text">How would you build a system to detect fraudulent transactions?</p>
+    <div class="q-meta">
+      <span class="diff diff-medium"><span class="dot" aria-hidden="true"></span>Medium</span>
+      <a class="src" href="https://github.com/amitshekhariitbhu/machine-learning-interview-questions/blob/HEAD/README.md" rel="noopener" target="_blank">via GitHub · machine learning interview questions</a>
+    </div>
+    <div class="q-actions">
+      <details class="hint"><summary><span class="closed-label">Show hint</span><span class="open-label">Hide hint</span></summary><p><strong>A strong answer covers:</strong> Address extreme class imbalance, real-time feature stores, streaming graph analytics, and ensemble tree models like XGBoost.</p></details>
+      <label class="know"><input type="checkbox" data-know="0c45ccd33b5f"> <span>I can answer this</span></label>
+    </div>
+  </div>
+</li>
+  </ol>
+</section>
+<section class="topic" id="t-15-stats_math">
+  <h2 class="topic-h">Stats &amp; Math</h2>
+  <ol class="qs">
+<li class="q" id="q-1a1fe0a7f2dc" data-qid="1a1fe0a7f2dc">
+  <span class="q-num" aria-hidden="true">13</span>
+  <div class="q-body">
+    <p class="q-text">How do you measure inter-annotator agreement on a human labelling effort, and what do you do when your annotators disagree a lot?</p>
+    <div class="q-meta">
+      <span class="diff diff-medium"><span class="dot" aria-hidden="true"></span>Medium</span>
+      <a class="src" href="https://github.com/ombharatiya/AI-Engineer-Interview-Questions/blob/HEAD/07-evaluation-and-observability/questions.md" rel="noopener" target="_blank">via GitHub · AI Engineer Interview Questions</a>
+    </div>
+    <div class="q-actions">
+      <details class="hint"><summary><span class="closed-label">Show hint</span><span class="open-label">Hide hint</span></summary><p><strong>A strong answer covers:</strong> Use Cohen&#39;s or Fleiss&#39; Kappa for agreement metrics. Resolve high disagreement via clearer guidelines, adjudication, or training annotators.</p></details>
+      <label class="know"><input type="checkbox" data-know="1a1fe0a7f2dc"> <span>I can answer this</span></label>
+    </div>
+  </div>
+</li>
+  </ol>
+</section>
+<section class="topic" id="t-15-coding">
+  <h2 class="topic-h">Coding &amp; Implementation</h2>
+  <ol class="qs">
+<li class="q" id="q-4f347967d63c" data-qid="4f347967d63c">
+  <span class="q-num" aria-hidden="true">14</span>
+  <div class="q-body">
+    <p class="q-text">What are the differences between multithreading and multiprocessing in Python in the context of the GIL?</p>
+    <div class="q-meta">
+      <span class="diff diff-medium"><span class="dot" aria-hidden="true"></span>Medium</span>
+<span class="fresh">Asked this week</span>      <a class="src" href="https://takeuforward.org/blogs/interview-experience/barclays-pune-ai-genai-engineer-interview-experience" rel="noopener" target="_blank">via takeuforward.org</a>
+    </div>
+    <div class="q-actions">
+      <details class="hint"><summary><span class="closed-label">Show hint</span><span class="open-label">Hide hint</span></summary><p><strong>A strong answer covers:</strong> Explain the Global Interpreter Lock limiting CPU-bound threads. Contrast this with multiprocessing bypassing the GIL via separate memory spaces.</p></details>
+      <label class="know"><input type="checkbox" data-know="4f347967d63c"> <span>I can answer this</span></label>
+    </div>
+  </div>
+</li>
+<li class="q" id="q-c3a29d0e8914" data-qid="c3a29d0e8914">
+  <span class="q-num" aria-hidden="true">15</span>
+  <div class="q-body">
+    <p class="q-text">Here&#39;s a CUDA kernel that&#39;s 10x slower than expected. Without running it, what are the usual suspects, and how do you confirm each?</p>
+    <div class="q-meta">
+      <span class="diff diff-hard"><span class="dot" aria-hidden="true"></span>Hard</span>
+      <a class="src" href="https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/HEAD/README.md" rel="noopener" target="_blank">via GitHub · ai engineering interview questions company wise</a>
+    </div>
+    <div class="q-actions">
+      <details class="hint"><summary><span class="closed-label">Show hint</span><span class="open-label">Hide hint</span></summary><p><strong>A strong answer covers:</strong> Look for memory coalescing issues, bank conflicts in shared memory, and warp divergence. Confirm using compute roofline models and memory throughput metrics.</p></details>
+      <label class="know"><input type="checkbox" data-know="c3a29d0e8914"> <span>I can answer this</span></label>
+    </div>
+  </div>
+</li>
+  </ol>
+</section>
+</article>
+  <section class="sub-card" id="subscribe" aria-labelledby="sub-h-issue">
+  <div>
+    <h2 id="sub-h-issue">Get the next issue by email</h2>
+    <p class="muted">15 new questions every Monday and Thursday. Free.</p>
+  </div>
+  <form method="post" action="https://e5298aa8.sibforms.com/serve/MUIFAF0DR-HmQNP0c18nXDflDdPlE2h8rOAduswe7yd6AswLJtIeSpS-MauCWb3S0YVXYV9jI9Gukg7EWo8Ju4ciu3JrHc4v8_c3qO2qT9diUQw2mxArp2nuclPHGQoD-t0diT06drFkU3jRjgDJUbgLj6iH5fAWMwZCu4xsWy9APIqZoYDCCS-_0cdUTYqzws6zIVqDhOnytJum-g==" class="sub-form" data-sub>
+  <label class="sr" for="email-issue">Email address</label>
+  <input id="email-issue" type="email" name="EMAIL" placeholder="you@example.com" required autocomplete="email">
+  <input type="text" name="email_address_check" value="" class="sr" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <input type="hidden" name="locale" value="en">
+  <button class="btn" type="submit">Subscribe</button>
+</form>
+<p class="fine" data-sub-msg>Free · Mondays &amp; Thursdays · Unsubscribe in one click</p>
+
+</section>
+
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div>
+      <p class="foot-brand"><span class="mark mark-sm" aria-hidden="true">?</span> The AI/ML Interview Drop</p>
+      <p class="muted">Questions are collected from public posts on X, LinkedIn, Reddit, Hacker News and the web, plus openly licensed question banks. They're deduplicated, tagged and balanced automatically, and each one links to its source.</p>
+    </div>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="../start.html">Start here</a>
+      <a href="../archive.html">All issues</a>
+      <a href="https://github.com/shubham-00787/ai-interview-drop">Source code</a>
+    </nav>
+  </div>
+</footer>
+<script>
+document.querySelectorAll("form[data-sub]").forEach(function (f) {
+  f.addEventListener("submit", function (e) {
+    if (!window.fetch || !window.FormData) return;           // old browsers: normal form post
+    e.preventDefault();
+    var btn = f.querySelector("button"), msg = f.parentElement.querySelector("[data-sub-msg]");
+    btn.disabled = true; btn.textContent = "Subscribing…";
+    fetch(f.action, { method: "POST", body: new FormData(f), mode: "no-cors" })
+      .then(function () {
+        f.classList.add("sub-done");
+        f.innerHTML = '<p class="sub-ok" role="status">You\u2019re in! The next issue arrives Monday or Thursday.</p>';
+        if (msg) msg.textContent = "Tip: if it lands in spam, mark it \u201cNot spam\u201d so future issues reach your inbox.";
+      })
+      .catch(function () { f.submit(); });                    // network trouble: fall back to normal post
+  });
+});
+</script>
+<script>
+(function () {
+  var store = {
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { v ? localStorage.setItem(k, "1") : localStorage.removeItem(k); } catch (e) {} }
+  };
+  function refresh() {
+    document.querySelectorAll(".progress").forEach(function (p) {
+      var scope = p.parentElement, boxes = scope.querySelectorAll("[data-know]");
+      var n = 0; boxes.forEach(function (b) { if (b.checked) n++; });
+      var total = boxes.length || +p.dataset.total;
+      p.querySelector(".progress-n").textContent = n;
+      p.querySelector(".progress-bar span").style.width = (total ? (100 * n / total) : 0) + "%";
+      p.classList.toggle("done", total > 0 && n === total);
+    });
+  }
+  document.querySelectorAll("[data-know]").forEach(function (b) {
+    var key = "iqg-know-" + b.dataset.know;
+    b.checked = store.get(key) === "1";
+    b.closest(".q").classList.toggle("known", b.checked);
+    b.addEventListener("change", function () {
+      store.set(key, b.checked);
+      b.closest(".q").classList.toggle("known", b.checked);
+      refresh();
+    });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>

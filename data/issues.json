@@ -2422,5 +2422,179 @@
    "answer": "Reducing LLM application latency requires addressing both time-to-first-token and token generation throughput without degrading output quality. I start by optimizing the serving infrastructure. Enabling continuous batching and PagedAttention prevents memory fragmentation and maximizes GPU utilization, directly lowering queuing delays under high concurrency.\n\nNext, I target algorithmic speedups. Speculative decoding using a smaller draft model can accelerate autoregressive generation significantly, especially when validation acceptance rates are high. For memory constraints, applying INT8 or INT4 quantization reduces VRAM footprint and speeds up memory-bandwidth-bound token generation phases.\n\nAt the application layer, I implement prompt caching for static system prompts and few-shot examples to bypass redundant prefill computation. Semantic caching for frequent user queries further eliminates inference overhead entirely. Finally, I prune verbose system instructions and leverage structured output constraints to minimize unnecessary generated tokens."
   },
   "campaign_id": 18
+ },
+ {
+  "number": 15,
+  "date": "2026-12-31T13:45:46+00:00",
+  "title": "Agent memory, LoRA vs full fine-tuning and token optimization",
+  "subject": "#15: Agent memory, LoRA vs full fine-tuning and token optimization",
+  "topics": [
+   "coding",
+   "deep_learning",
+   "llms",
+   "ml_fundamentals",
+   "mlops",
+   "rag_agents",
+   "stats_math",
+   "system_design"
+  ],
+  "questions": [
+   {
+    "id": "529ec13594f1",
+    "text": "How would you handle missing values and imbalanced datasets?",
+    "topic": "ml_fundamentals",
+    "difficulty": "medium",
+    "hint": "Mention imputation strategies like MICE or median filling, and address class imbalance using SMOTE, focal loss, or cost-sensitive learning.",
+    "source_url": "https://www.linkedin.com/posts/priyanka-d-todkar_artificialintelligence-machinelearning-activity-7531559473027616768-ZyrK",
+    "source_name": "LinkedIn",
+    "fresh": true
+   },
+   {
+    "id": "d1f090364a09",
+    "text": "LoRA versus full fine-tuning: when would you pick each?",
+    "topic": "deep_learning",
+    "difficulty": "easy",
+    "hint": "Compare parameter efficiency, compute budgets, and capacity limits. Discuss when task adaptation needs full weight updates versus low-rank adaptation.",
+    "source_url": "https://github.com/alirezadir/machine-learning-interviews/blob/HEAD/src/genai/topics/lora.md",
+    "source_name": "alirezadir/machine-learning-interviews",
+    "fresh": false
+   },
+   {
+    "id": "97cd0395c76c",
+    "text": "What is teacher forcing?",
+    "topic": "deep_learning",
+    "difficulty": "easy",
+    "hint": "Define teacher forcing as using ground truth tokens as inputs during training. Highlight faster convergence and exposure bias at inference.",
+    "source_url": "https://github.com/amitshekhariitbhu/machine-learning-interview-questions/blob/HEAD/README.md",
+    "source_name": "amitshekhariitbhu/machine-learning-interview-questions",
+    "fresh": false
+   },
+   {
+    "id": "4b7176dc566e",
+    "text": "What are hallucinations in LLMs, and how do you mitigate them?",
+    "topic": "llms",
+    "difficulty": "easy",
+    "hint": "Explain factual fabrication caused by probabilistic next-token prediction. Propose mitigations like RAG, RLHF, constrained decoding, and robust citations.",
+    "source_url": "https://github.com/amitshekhariitbhu/ai-engineering-interview-questions/blob/HEAD/README.md",
+    "source_name": "amitshekhariitbhu/ai-engineering-interview-questions",
+    "fresh": true
+   },
+   {
+    "id": "2ae3b274e564",
+    "text": "Explain self-attention step by step. What exactly are Q, K, and V?",
+    "topic": "llms",
+    "difficulty": "easy",
+    "hint": "Break down projections for Queries, Keys, and Values. Explain how dot-product attention computes compatibility weights and aggregates value vectors.",
+    "source_url": "https://github.com/ombharatiya/AI-Engineer-Interview-Questions/blob/HEAD/02-llm-fundamentals/questions.md",
+    "source_name": "ombharatiya/AI-Engineer-Interview-Questions",
+    "fresh": false
+   },
+   {
+    "id": "f3fca3b8823a",
+    "text": "An agentic research query returns a memo citing a case that was overruled. Where does that get caught?",
+    "topic": "rag_agents",
+    "difficulty": "medium",
+    "hint": "Focus on verification layers such as automated Shepard checks, tool-use verification, secondary retrieval passes, and legal reasoning guardrails.",
+    "source_url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/HEAD/README.md",
+    "source_name": "pallavi-shekhar/ai-engineering-interview-questions-company-wise",
+    "fresh": false
+   },
+   {
+    "id": "c7f85115d2c9",
+    "text": "How do you manage and extend agent memory when it loses context over long multi-step tasks?",
+    "topic": "rag_agents",
+    "difficulty": "hard",
+    "hint": "Discuss tiered memory structures, summarization buffers, vector retrieval for historical context, and pruning techniques to handle context limits.",
+    "source_url": "https://www.linkedin.com/posts/mahmoodsalah_ai-engineer-interview-this-week-practice-activity-7527754872629366784-YugT",
+    "source_name": "LinkedIn",
+    "fresh": true
+   },
+   {
+    "id": "42e08939e5d9",
+    "text": "Why do AI agents sometimes enter infinite loops, and how would you prevent them?",
+    "topic": "rag_agents",
+    "difficulty": "hard",
+    "hint": "Identify causes like repetitive tool outputs or rigid prompts. Suggest mitigation strategies including step limits, loop detection, and backtracking.",
+    "source_url": "https://www.linkedin.com/posts/jackie-carlton-b8a0bb4b_pwc-is-hiring-pwc-is-hiring-andseeking-activity-7525576953836285952-Na2A",
+    "source_name": "LinkedIn",
+    "fresh": true
+   },
+   {
+    "id": "a787014d9e1f",
+    "text": "How do you optimize token costs and LLM latency in production?",
+    "topic": "mlops",
+    "difficulty": "medium",
+    "hint": "Cover prompt caching, speculative decoding, batching, quantization, and routing simple queries to smaller, cheaper models.",
+    "source_url": "https://www.facebook.com/groups/1192938157789651/posts/2723089908107794",
+    "source_name": "facebook.com",
+    "fresh": true
+   },
+   {
+    "id": "ecdca5f4868f",
+    "text": "How do you evaluate a manipulation policy when every trial costs robot time and every failure has physical consequences?",
+    "topic": "mlops",
+    "difficulty": "hard",
+    "hint": "Emphasize simulation-to-real transfer, offline reinforcement learning from logged demonstrations, and safety boundaries to prevent hardware damage.",
+    "source_url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/HEAD/README.md",
+    "source_name": "pallavi-shekhar/ai-engineering-interview-questions-company-wise",
+    "fresh": false
+   },
+   {
+    "id": "c1e015a35b6d",
+    "text": "How would you handle document updates and synchronization in a vector database?",
+    "topic": "system_design",
+    "difficulty": "medium",
+    "hint": "Explain incremental index updates, metadata tracking, tombstoning, and background synchronization queues for handling document mutations.",
+    "source_url": "https://www.linkedin.com/posts/bharath-reddy-35a405195_he-had-3-months-to-prepare-for-an-ai-engineer-activity-7526222755902631936-mlyG",
+    "source_name": "LinkedIn",
+    "fresh": true
+   },
+   {
+    "id": "0c45ccd33b5f",
+    "text": "How would you build a system to detect fraudulent transactions?",
+    "topic": "system_design",
+    "difficulty": "medium",
+    "hint": "Address extreme class imbalance, real-time feature stores, streaming graph analytics, and ensemble tree models like XGBoost.",
+    "source_url": "https://github.com/amitshekhariitbhu/machine-learning-interview-questions/blob/HEAD/README.md",
+    "source_name": "amitshekhariitbhu/machine-learning-interview-questions",
+    "fresh": false
+   },
+   {
+    "id": "1a1fe0a7f2dc",
+    "text": "How do you measure inter-annotator agreement on a human labelling effort, and what do you do when your annotators disagree a lot?",
+    "topic": "stats_math",
+    "difficulty": "medium",
+    "hint": "Use Cohen's or Fleiss' Kappa for agreement metrics. Resolve high disagreement via clearer guidelines, adjudication, or training annotators.",
+    "source_url": "https://github.com/ombharatiya/AI-Engineer-Interview-Questions/blob/HEAD/07-evaluation-and-observability/questions.md",
+    "source_name": "ombharatiya/AI-Engineer-Interview-Questions",
+    "fresh": false
+   },
+   {
+    "id": "4f347967d63c",
+    "text": "What are the differences between multithreading and multiprocessing in Python in the context of the GIL?",
+    "topic": "coding",
+    "difficulty": "medium",
+    "hint": "Explain the Global Interpreter Lock limiting CPU-bound threads. Contrast this with multiprocessing bypassing the GIL via separate memory spaces.",
+    "source_url": "https://takeuforward.org/blogs/interview-experience/barclays-pune-ai-genai-engineer-interview-experience",
+    "source_name": "takeuforward.org",
+    "fresh": true
+   },
+   {
+    "id": "c3a29d0e8914",
+    "text": "Here's a CUDA kernel that's 10x slower than expected. Without running it, what are the usual suspects, and how do you confirm each?",
+    "topic": "coding",
+    "difficulty": "hard",
+    "hint": "Look for memory coalescing issues, bank conflicts in shared memory, and warp divergence. Confirm using compute roofline models and memory throughput metrics.",
+    "source_url": "https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise/blob/HEAD/README.md",
+    "source_name": "pallavi-shekhar/ai-engineering-interview-questions-company-wise",
+    "fresh": false
+   }
+  ],
+  "deep_dive": {
+   "id": "c7f85115d2c9",
+   "text": "How do you manage and extend agent memory when it loses context over long multi-step tasks?",
+   "answer": "Managing agent memory over long multi-step tasks requires a tiered architecture that mirrors human cognitive storage. Short-term interactions live in an active context window, but as tasks grow, this buffer overflows. To prevent catastrophic forgetting, I implement a hierarchical memory split comprising working memory, episodic memory, and semantic storage.\n\nWorking memory is the active prompt context, managed via dynamic pruning and sliding-window attention. When steps exceed capacity, older turns are offloaded to an episodic vector store via background asynchronous summarization. Critical facts, user preferences, and intermediate state variables are extracted into a structured key-value semantic store to ensure precise retrieval without bloating the context.\n\nRetrieval relies on a hybrid strategy combining semantic similarity search and recency weighting. When the agent initiates a new step, it queries both the episodic logs and semantic profile to surface relevant history. Furthermore, maintaining a scratchpad or explicit plan of action helps the agent anchor its long-term goals despite context compression.\n\nFinally, to avoid pollution from outdated or hallucinated agent states, I implement memory validation routines. Periodic reflection steps allow the agent to evaluate its accumulated memory against ground truth tool outputs, pruning contradictory entries and maintaining a clean, deterministic state representation."
+  },
+  "campaign_id": null
  }
 ]
